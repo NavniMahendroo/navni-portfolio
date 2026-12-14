@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Design Tokens — NAVNI: A Little Digital Universe
+   Strict 6-color editorial palette with WCAG-verified semantic pairings.
+   ========================================================================== */
+
+:root {
+  /* Raw Palette */
+  --palette-cream: #F2EBDD;
+  --palette-sand: #D9CFBA;
+  --palette-sage: #A5A486;
+  --palette-olive: #737A50;
+  --palette-deep-olive: #454A30;
+  --palette-ink: #29291F;
+
+  /* Semantic Surfaces & Text */
+  --bg-canvas: var(--palette-cream);
+  --bg-surface: var(--palette-sand);
+  --bg-surface-soft: color-mix(in srgb, var(--palette-sand) 45%, var(--palette-cream));
+  --bg-surface-sage: color-mix(in srgb, var(--palette-sage) 24%, var(--palette-cream));
+  --bg-accent-deep: var(--palette-deep-olive);
+
+  /* Text Hierarchy (AA/AAA compliant on Cream and Sand) */
+  --text-primary: var(--palette-ink);
+  --text-secondary: var(--palette-deep-olive);
+  --text-on-dark: var(--palette-cream);
+  --text-accent-display: var(--palette-olive); /* Large display italics & icons only */
+
+  /* Borders & Hairlines */
+  --border-hairline: color-mix(in srgb, var(--palette-ink) 14%, transparent);
+  --border-sage: color-mix(in srgb, var(--palette-sage) 55%, transparent);
+  --border-strong: color-mix(in srgb, var(--palette-deep-olive) 38%, transparent);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;                               /* 12px */
+  --text-sm: 0.875rem;                              /* 14px */
+  --text-base: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --text-md: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-lg: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --text-xl: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --text-2xl: clamp(2.35rem, 1.8rem + 2.4vw, 3.6rem);
+  --text-hero: clamp(2.9rem, 2.1rem + 3.8vw, 5.25rem);
+
+  /* Line Heights */
+  --leading-tight: 1.02;
+  --leading-snug: 1.18;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: clamp(4.5rem, 8vw, 8.5rem);
+
+  /* Layout Metrics */
+  --container-max: 78rem;
+  --container-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --measure-prose: 62ch;
+  --header-height: 4.75rem;
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 220ms;
+  --duration-base: 380ms;
+  --duration-slow: 720ms;
+
+  /* Layering */
+  --z-base: 1;
+  --z-stage: 2;
+  --z-header: 40;
+  --z-drawer: 50;
+  --z-skip: 100;
+}

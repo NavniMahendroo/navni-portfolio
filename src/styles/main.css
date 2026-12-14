@@ -1,0 +1,12 @@
+/* ==========================================================================
+   Main Stylesheet Entry — Explicit CSS Cascade Layer Order
+   ========================================================================== */
+
+@layer reset, tokens, base, layout, components, sections;
+
+@import url("./reset.css") layer(reset);
+@import url("./tokens.css") layer(tokens);
+@import url("./typography.css") layer(base);
+@import url("./layout.css") layer(layout);
+@import url("./components.css") layer(components);
+@import url("./sections.css") layer(sections);

@@ -1,0 +1,593 @@
+/* ==========================================================================
+   Section-Specific Editorial Compositions
+   Clean paper surfaces, fine hairlines, botanical ornament, zero gradients.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   00 / HERO & FUTURE 3D UNIVERSE STAGE
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+  padding-bottom: clamp(4rem, 7vw, 6.5rem);
+}
+
+.hero__layout {
+  align-items: center;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.hero__eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--palette-olive);
+}
+
+.hero__title {
+  margin-bottom: var(--space-5);
+}
+
+.hero__lead {
+  margin-bottom: var(--space-6);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+}
+
+.hero__ledger {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.hero__ledger-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Decoupled 3D Stage Container (Placeholder in M1 -> Three.js Island & Chibi in M2-M3) */
+.hero__stage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 31rem;
+  margin-inline: auto;
+  border-radius: 16rem 16rem var(--radius-lg) var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface-soft);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  transition: border-color var(--duration-base) var(--ease-organic);
+}
+
+.hero__stage:hover {
+  border-color: var(--palette-deep-olive);
+}
+
+.hero__stage::before {
+  content: "";
+  position: absolute;
+  inset: 0.75rem;
+  border-radius: 15.25rem 15.25rem calc(var(--radius-lg) - 0.35rem) calc(var(--radius-lg) - 0.35rem);
+  border: 1px solid var(--border-hairline);
+  pointer-events: none;
+}
+
+.hero__stage-fallback {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding-block: var(--space-4);
+  transition: opacity var(--duration-slow) var(--ease-organic);
+}
+
+.hero__stage.is-world-ready .hero__stage-fallback {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero__stage-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.hero__stage-art {
+  width: min(90%, 22.5rem);
+  height: auto;
+  color: var(--palette-deep-olive);
+  margin-block: auto;
+}
+
+.hero__stage-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-inline: var(--space-3);
+}
+
+/* Future Three.js canvas mounts cleanly inside [data-world-stage] */
+.hero__stage canvas[data-world-canvas] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-stage);
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-organic);
+}
+
+.hero__stage.is-world-ready canvas[data-world-canvas] {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   01 / ABOUT ME & REFINED PORTRAIT SPECIMEN SLOT
+   -------------------------------------------------------------------------- */
+.about__portrait-slot {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface-soft);
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  text-align: center;
+  overflow: hidden;
+}
+
+.about__portrait-slot::before {
+  content: "";
+  position: absolute;
+  inset: 0.65rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: calc(var(--radius-md) - 0.25rem);
+  pointer-events: none;
+}
+
+.about__portrait-slot img,
+.about__portrait-slot canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.about__portrait-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 21ch;
+}
+
+.about__portrait-note {
+  font-size: 0.85rem;
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.about__principles {
+  margin-top: var(--space-7);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.about__principle-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 40rem) {
+  .about__principle-row {
+    grid-template-columns: 12rem 1fr;
+    gap: var(--space-5);
+    align-items: baseline;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   02 / SELECTED PROJECTS & CASE STUDY INDEX (6 ENTRIES)
+   -------------------------------------------------------------------------- */
+.projects__intro-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.project-index {
+  border-top: 1px solid var(--border-strong);
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  padding-block: clamp(1.85rem, 3.2vw, 2.75rem);
+  padding-inline: clamp(0rem, 1vw, 0.75rem);
+  border-bottom: 1px solid var(--border-hairline);
+  transition: background-color var(--duration-base) var(--ease-organic);
+}
+
+.project-row:hover {
+  background-color: color-mix(in srgb, var(--bg-surface-soft) 55%, transparent);
+}
+
+@media (min-width: 58rem) {
+  .project-row {
+    grid-template-columns: 10.5rem minmax(0, 1.4fr) minmax(0, 0.85fr);
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+    align-items: start;
+  }
+}
+
+.project-row__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.project-row__num {
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  line-height: 1;
+  color: var(--palette-olive);
+}
+
+.project-row__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.project-row__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.project-row__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.4vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.project-row__subtitle {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.project-row__summary {
+  max-width: 58ch;
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+.project-row__meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+/* Refined Architectural Preview Frame */
+.project-row__preview {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+  overflow: hidden;
+  transition: border-color var(--duration-base) var(--ease-organic);
+}
+
+.project-row__preview::before {
+  content: "";
+  position: absolute;
+  inset: 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--palette-sage) 45%, transparent);
+  border-radius: calc(var(--radius-md) - 0.25rem);
+  pointer-events: none;
+}
+
+.project-row:hover .project-row__preview {
+  border-color: var(--border-strong);
+}
+
+.project-row__preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.project-row__schematic {
+  width: 82%;
+  height: auto;
+  max-height: 76%;
+  color: var(--palette-deep-olive);
+  opacity: 0.85;
+  transition: opacity var(--duration-base) var(--ease-organic);
+}
+
+.project-row:hover .project-row__schematic {
+  opacity: 1;
+}
+
+.project-row__preview-label {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.project-row__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.project-row__links {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   03 / ENGINEERING SKILLS & TECHNICAL EXPERTISE
+   -------------------------------------------------------------------------- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6) var(--space-7);
+}
+
+@media (min-width: 44rem) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.skill-group {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.skill-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.skill-group__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--palette-olive);
+}
+
+.skill-group__desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+/* --------------------------------------------------------------------------
+   04 / UI/UX & DESIGN THINKING
+   -------------------------------------------------------------------------- */
+.design-manifesto__quote {
+  max-width: 24ch;
+  margin-bottom: var(--space-7);
+}
+
+.design-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  border-top: 1px solid var(--border-strong);
+  padding-top: var(--space-6);
+}
+
+@media (min-width: 52rem) {
+  .design-pillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+.design-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.design-pillar__text {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+
+/* --------------------------------------------------------------------------
+   05 / RESEARCH & ACHIEVEMENTS LEDGER
+   -------------------------------------------------------------------------- */
+.ledger {
+  border-top: 1px solid var(--border-strong);
+}
+
+.ledger__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 52rem) {
+  .ledger__row {
+    grid-template-columns: 11rem minmax(0, 1fr) 12rem;
+    gap: var(--space-5);
+    align-items: start;
+  }
+}
+
+.ledger__period {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ledger__year {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.1;
+  color: var(--palette-olive);
+}
+
+.ledger__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.ledger__list {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+.ledger__list li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.ledger__list li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  color: var(--palette-olive);
+  font-weight: 600;
+}
+
+.ledger__note {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: 60ch;
+  line-height: var(--leading-relaxed);
+}
+
+.ledger__status {
+  justify-self: start;
+}
+
+@media (min-width: 52rem) {
+  .ledger__status {
+    justify-self: end;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   06 / CONTACT & FOOTER
+   -------------------------------------------------------------------------- */
+.contact__card {
+  border-top: 1px solid var(--border-strong);
+  padding-top: var(--space-7);
+}
+
+.contact__email {
+  display: inline-block;
+  margin-block: var(--space-4) var(--space-5);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 0.18rem;
+  transition:
+    color var(--duration-fast) var(--ease-organic),
+    border-color var(--duration-fast) var(--ease-organic);
+  word-break: break-word;
+}
+
+.contact__email:hover {
+  color: var(--palette-deep-olive);
+  border-bottom-color: var(--palette-ink);
+}
+
+.contact__channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  padding-top: var(--space-4);
+}
+
+.site-footer {
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}

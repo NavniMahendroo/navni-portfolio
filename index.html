@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Navni Mahendroo — Computer Science & AI undergraduate, software engineer, and product thinker building thoughtful systems, applied ML products, and calm interfaces.">
+  <meta name="theme-color" content="#F2EBDD">
+  <title>NAVNI — A Little Digital Universe</title>
+
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+
+  <!-- Google Fonts (Milestone 1; planned self-hosted WOFF2 optimization in Milestone 6) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./src/styles/main.css">
+  <script type="module" src="./src/scripts/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =====================================================================
+       SITE HEADER & NAVIGATION
+       ===================================================================== -->
+  <header class="site-header" data-site-header>
+    <div class="container site-header__inner">
+      <a class="brand-mark" href="#hero" aria-label="Navni Mahendroo — Home">
+        <svg class="brand-mark__emblem" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5"/>
+          <path d="M7.5 14.5c2-3.5 4-4.5 4.5-4.5s2.5 1 4.5 4.5c-1.5 2-3 2.75-4.5 2.75s-3-.75-4.5-2.75Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M12 10c0-3 1.8-5 4-5.5-.4 2.5-1.6 4.5-4 5.5Z" fill="currentColor"/>
+        </svg>
+        <span>NAVNI</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#about" data-nav-link>About</a></li>
+          <li><a class="site-nav__link" href="#projects" data-nav-link>Projects</a></li>
+          <li><a class="site-nav__link" href="#skills" data-nav-link>Engineering</a></li>
+          <li><a class="site-nav__link" href="#design" data-nav-link>Design</a></li>
+          <li><a class="site-nav__link" href="#research" data-nav-link>Research</a></li>
+          <li><a class="site-nav__link" href="#contact" data-nav-link>Contact</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Open navigation menu"
+        data-nav-toggle
+      >
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" hidden data-mobile-drawer>
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-drawer__list">
+        <li>
+          <a class="mobile-drawer__link" href="#about" data-drawer-link>
+            <span>About</span>
+            <span class="mobile-drawer__index">01</span>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-drawer__link" href="#projects" data-drawer-link>
+            <span>Selected Projects (05)</span>
+            <span class="mobile-drawer__index">02</span>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-drawer__link" href="#skills" data-drawer-link>
+            <span>Engineering</span>
+            <span class="mobile-drawer__index">03</span>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-drawer__link" href="#design" data-drawer-link>
+            <span>Design Thinking</span>
+            <span class="mobile-drawer__index">04</span>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-drawer__link" href="#research" data-drawer-link>
+            <span>Research</span>
+            <span class="mobile-drawer__index">05</span>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-drawer__link" href="#contact" data-drawer-link>
+            <span>Contact</span>
+            <span class="mobile-drawer__index">06</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <p class="mono-label">Navni Mahendroo · A Little Digital Universe</p>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CONTENT
+       ===================================================================== -->
+  <main id="main-content" data-page-main>
+
+    <!-- 00 / HERO SECTION -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="container grid-12 hero__layout">
+        <div class="col-left-7">
+          <div class="hero__eyebrow" data-reveal>
+            <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+            <span class="mono-label">Navni Mahendroo · A Little Digital Universe</span>
+          </div>
+
+          <h1 id="hero-title" class="heading-hero hero__title" data-reveal>
+            Software shaped with <em>quiet precision</em> and organic imagination.
+          </h1>
+
+          <p class="prose-lead hero__lead" data-reveal>
+            I’m Navni Mahendroo — a CS &amp; AI undergraduate, software engineer, and product thinker
+            who cares as much about why something is built as how cleanly it runs. From resilient
+            backends to unhurried interfaces, I build tools that stay calm under real-world complexity.
+          </p>
+
+          <div class="hero__actions" data-reveal>
+            <a class="btn-editorial" href="#projects">
+              <span>Selected work (05)</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn-editorial btn-editorial--ghost" href="#about">
+              <span>About me</span>
+            </a>
+          </div>
+
+          <dl class="hero__ledger" data-reveal>
+            <div class="hero__ledger-item">
+              <dt class="mono-label">Location &amp; Study</dt>
+              <dd class="mono-value">Delhi · NSUT (B.Tech CS &amp; AI)</dd>
+            </div>
+            <div class="hero__ledger-item">
+              <dt class="mono-label">Practice</dt>
+              <dd class="mono-value">Engineering · Applied AI · Product</dd>
+            </div>
+            <div class="hero__ledger-item">
+              <dt class="mono-label">Status</dt>
+              <dd class="mono-value">Seeking SWE &amp; Product Internships</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Decoupled 3D Stage Container (Botanical Specimen in M1 -> Three.js Island & Chibi in M2-M3) -->
+        <div class="col-right-5" data-reveal>
+          <div
+            class="hero__stage"
+            data-world-stage
+            role="region"
+            aria-label="Reserved 3D stage for Navni's future floating moss island and chibi avatar"
+          >
+            <div class="hero__stage-fallback">
+              <div class="hero__stage-header">
+                <span class="mono-label">Habitat 00 · WebGL Stage Reserved</span>
+              </div>
+
+              <!-- Fine-line Organic Botanical & Moss Island Placeholder SVG -->
+              <svg
+                class="hero__stage-art"
+                viewBox="0 0 340 380"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path d="M22 34h14M22 34v14M318 34h-14M318 34v14M22 346h14M22 346v-14M318 346h-14M318 346v-14" stroke="#A5A486" stroke-width="1"/>
+                <circle cx="170" cy="182" r="134" stroke="#A5A486" stroke-width="0.9" stroke-dasharray="2.5 5.5"/>
+                <ellipse cx="170" cy="188" rx="146" ry="54" transform="rotate(-12 170 188)" stroke="#737A50" stroke-width="0.9" stroke-opacity="0.7"/>
+                <path d="M170 36v14M170 314v14M24 182h14M302 182h14" stroke="#A5A486" stroke-width="0.9"/>
+
+                <!-- Open canopy ring reserved for Milestone 3 3D Chibi Avatar -->
+                <circle cx="170" cy="144" r="38" stroke="#737A50" stroke-width="1" stroke-dasharray="4 4"/>
+                <circle cx="170" cy="144" r="24" stroke="#A5A486" stroke-width="0.75"/>
+                <circle cx="170" cy="144" r="3" fill="#737A50" fill-opacity="0.6"/>
+
+                <!-- Left fern & wildflower cluster -->
+                <path d="M104 224c-2-18-10-30-22-37" stroke="#454A30" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M97 206c-6-2-10-7-11-12 5 1 9 5 11 12ZM92 197c1-6 5-10 10-11-1 5-4 9-10 11Z" fill="#A5A486" fill-opacity="0.6" stroke="#454A30" stroke-width="0.9"/>
+                <path d="M122 218c-1-15-5-24-12-30" stroke="#737A50" stroke-width="1.1" stroke-linecap="round"/>
+                <circle cx="109" cy="185" r="3.2" fill="#F2EBDD" stroke="#454A30" stroke-width="1"/>
+                <circle cx="109" cy="185" r="1" fill="#737A50"/>
+
+                <!-- Right clover & delicate blossoms -->
+                <path d="M234 223c3-16 10-27 20-34" stroke="#454A30" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="255" cy="187" r="3.6" fill="#F2EBDD" stroke="#454A30" stroke-width="1"/>
+                <circle cx="255" cy="187" r="1.2" fill="#737A50"/>
+                <path d="M214 216c2-16 6-27 14-35" stroke="#737A50" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M228 181c3-3 7-3 9 0-2 3-6 4-9 0Z" fill="#A5A486" stroke="#454A30" stroke-width="0.9"/>
+                <path d="M242 228c5-7 11-11 18-12" stroke="#737A50" stroke-width="1" stroke-linecap="round"/>
+
+                <!-- Moss grass tufts -->
+                <path d="M138 214c-1-6-3-10-6-13M144 213c0-7 1-11 3-14M196 213c1-6 3-10 6-13M202 215c2-5 4-8 8-10" stroke="#737A50" stroke-width="1" stroke-linecap="round"/>
+
+                <!-- Floating Moss Canopy -->
+                <path
+                  d="M72 228c19-18 55-26 98-26s79 8 98 26c-14 14-44 23-98 23s-84-9-98-23Z"
+                  fill="#A5A486"
+                  fill-opacity="0.48"
+                  stroke="#454A30"
+                  stroke-width="1.3"
+                />
+                <path d="M92 226c22-10 49-14 78-14s56 4 78 14" stroke="#737A50" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+                <!-- Stratified floating earth & trailing root threads -->
+                <path
+                  d="M84 236c15 36 46 61 86 69 40-8 71-33 86-69-24 10-53 15-86 15s-62-5-86-15Z"
+                  fill="#D9CFBA"
+                  stroke="#454A30"
+                  stroke-width="1.3"
+                  stroke-linejoin="round"
+                />
+                <path d="M108 258c18 11 40 16 62 16s44-5 62-16" stroke="#737A50" stroke-width="0.9"/>
+                <path d="M134 252c6 18 17 33 36 43M206 252c-6 18-17 33-36 43M170 251v54" stroke="#737A50" stroke-width="0.95" stroke-linecap="round"/>
+                <path d="M156 302c-2 9-5 15-9 19M185 301c2 8 5 14 8 18" stroke="#A5A486" stroke-width="1" stroke-linecap="round"/>
+                <circle cx="144" cy="326" r="2.2" stroke="#737A50" stroke-width="1"/>
+                <circle cx="198" cy="322" r="1.6" fill="#A5A486"/>
+
+                <!-- Ambient botanical spores -->
+                <circle cx="80" cy="112" r="2.2" fill="#737A50"/>
+                <circle cx="264" cy="128" r="2" fill="#454A30"/>
+                <circle cx="108" cy="76" r="1.5" fill="#A5A486"/>
+                <circle cx="236" cy="84" r="1.8" fill="#737A50"/>
+                <circle cx="72" cy="272" r="1.7" fill="#A5A486"/>
+                <circle cx="268" cy="264" r="2" fill="#737A50"/>
+                <ellipse cx="170" cy="352" rx="68" ry="6" stroke="#A5A486" stroke-width="0.9" stroke-dasharray="2 4"/>
+              </svg>
+
+              <div class="hero__stage-caption">
+                <span class="mono-value">Floating Moss Island &amp; 3D Avatar</span>
+                <span class="mono-label">Milestones 02–03 · Three.js Canvas Mount</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / ABOUT ME -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container grid-12">
+        <div class="col-left-4" data-reveal>
+          <div class="section-header">
+            <div class="section-header__kicker">
+              <span class="section-header__rule" aria-hidden="true"></span>
+              <span class="mono-label">01 / About Me</span>
+            </div>
+            <h2 id="about-title" class="heading-section">
+              Bridging analytical <em>structure</em> with human warmth.
+            </h2>
+          </div>
+
+          <!-- Specimen frame ready for real photograph (<img>) or custom 3D avatar (<canvas>) -->
+          <figure class="specimen-frame">
+            <div class="about__portrait-slot" data-portrait-slot>
+              <div class="about__portrait-inner">
+                <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                  <circle cx="28" cy="28" r="25" stroke="#A5A486" stroke-width="1" stroke-dasharray="2.5 4"/>
+                  <path d="M28 12v6M28 38v6M12 28h6M38 28h6" stroke="#737A50" stroke-width="0.9"/>
+                  <circle cx="28" cy="23" r="6" stroke="#454A30" stroke-width="1.2"/>
+                  <path d="M16.5 40c2.6-6.2 6.8-9 11.5-9s8.9 2.8 11.5 9" stroke="#454A30" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+                <span class="mono-label">Portrait / Avatar Specimen</span>
+                <p class="about__portrait-note">
+                  Prepared for Navni’s photograph (<code>assets/images/</code>) or custom 3D chibi render.
+                </p>
+              </div>
+            </div>
+            <figcaption class="specimen-frame__meta">
+              <span class="mono-label">Subject</span>
+              <span class="mono-value">Navni Mahendroo · NSUT ’28</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-right-7" data-reveal>
+          <p class="prose-lead" style="margin-bottom: var(--space-5);">
+            I’m studying Computer Science &amp; Artificial Intelligence at Netaji Subhas University of
+            Technology (NSUT), Delhi, after growing up and completing school at Global Indian
+            International School in Kuala Lumpur.
+          </p>
+
+          <p class="prose">
+            I like owning products end-to-end—turning ambiguous user problems into focused specs,
+            architecting reliable APIs and ML pipelines, and refining interfaces until the experience
+            feels effortless.
+          </p>
+
+          <p class="prose">
+            Away from code and computer vision research, I am a violinist and dancer—practices that
+            keep me attentive to phrasing, rhythm, and restraint in everything I build.
+          </p>
+
+          <div class="about__principles">
+            <div class="about__principle-row">
+              <span class="mono-label">Engineering</span>
+              <p class="prose">
+                Fault-tolerant backends, spatial and algorithmic problem-solving, and clean module boundaries.
+              </p>
+            </div>
+            <div class="about__principle-row">
+              <span class="mono-label">Product Thinking</span>
+              <p class="prose">
+                Pragmatic scoping, explainable AI behaviors, and graceful fallbacks when systems degrade.
+              </p>
+            </div>
+            <div class="about__principle-row">
+              <span class="mono-label">Creative Craft</span>
+              <p class="prose">
+                Editorial typography, calm spatial pacing, and custom WebGL worlds that feel personal.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle botanical section transition -->
+    <div class="container">
+      <div class="botanical-divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 20V7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M12 13c-3.5 0-5.5-2-6-5 3-.2 5.5 1.4 6 5Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.1"/>
+          <path d="M12 10c3.2 0 5.2-1.8 5.8-4.5-2.8-.2-5.2 1.2-5.8 4.5Z" fill="currentColor" fill-opacity="0.45" stroke="currentColor" stroke-width="1.1"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 02 / SELECTED PROJECTS & CASE STUDIES (EXACTLY 5 PROJECTS) -->
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header__kicker">
+            <span class="section-header__rule" aria-hidden="true"></span>
+            <span class="mono-label">02 / Selected Work · Index 01–05</span>
+          </div>
+          <div class="projects__intro-row">
+            <h2 id="projects-title" class="heading-section">
+              Projects &amp; <em>Case Studies</em>
+            </h2>
+            <p class="mono-label">Deep-dive architecture &amp; decisions arriving in Milestone 04</p>
+          </div>
+        </div>
+
+        <ol class="project-index">
+          <!-- 01 / WALLETGO -->
+          <li class="project-row" data-reveal>
+            <div class="project-row__aside">
+              <span class="project-row__num">01</span>
+              <span class="mono-label">AI Financial Systems</span>
+              <span class="mono-value">NatWest Top 50</span>
+            </div>
+
+            <div class="project-row__body">
+              <div class="project-row__header">
+                <h3 class="project-row__title">WalletGo</h3>
+                <span class="project-row__subtitle">Liquidity radar &amp; goal-based savings planner built for forward-looking cash clarity.</span>
+              </div>
+              <p class="project-row__summary">
+                Helps people answer “will I have enough?” over a 6-week horizon using time-series
+                forecasting, natural-language what-if simulations, and feasibility-checked savings
+                cuts. Built across four microservices with deterministic fallbacks and trilingual AI support.
+              </p>
+              <ul class="tag-list" aria-label="WalletGo technology stack">
+                <li class="tag">Python</li>
+                <li class="tag">FastAPI</li>
+                <li class="tag">Facebook Prophet</li>
+                <li class="tag">Gemini SDK</li>
+                <li class="tag">React (Vite)</li>
+                <li class="tag">SQLite</li>
+              </ul>
+            </div>
+
+            <div class="project-row__meta">
+              <div class="project-row__preview" aria-hidden="true">
+                <svg class="project-row__schematic" viewBox="0 0 240 130" fill="none">
+                  <path d="M24 98h192M24 28v70" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+                  <path d="M32 82c26-8 44-28 72-24 24 4 42-22 68-26 16-2 28 4 38 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M132 54c22-14 48-22 78-24" stroke="#737A50" stroke-width="1" stroke-dasharray="3 3"/>
+                  <circle cx="132" cy="54" r="3.5" fill="#F2EBDD" stroke="currentColor" stroke-width="1.2"/>
+                  <rect x="166" y="22" width="44" height="18" rx="3" stroke="#737A50" stroke-width="0.9"/>
+                </svg>
+                <span class="project-row__preview-label">Forecast Curve · 6-Wk Horizon</span>
+              </div>
+              <div class="project-row__footer">
+                <a class="link-underline link-underline--planned" role="link" aria-disabled="true" title="Detailed case study planned for Milestone 04">
+                  Case study · M04
+                </a>
+                <div class="project-row__links">
+                  <a class="link-underline" href="https://github.com/tanuj403719/WALLETGO" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 02 / DRIFT -->
+          <li class="project-row" data-reveal>
+            <div class="project-row__aside">
+              <span class="project-row__num">02</span>
+              <span class="mono-label">Behavioral Productivity</span>
+              <span class="mono-value">Full-Stack Suite</span>
+            </div>
+
+            <div class="project-row__body">
+              <div class="project-row__header">
+                <h3 class="project-row__title">Drift</h3>
+                <span class="project-row__subtitle">Deadline accountability platform countering the Planning Fallacy with deliberate friction.</span>
+              </div>
+              <p class="project-row__summary">
+                Turns silent schedule slippage into reflection by requiring voice or text
+                justifications before shifting any deadline. Pairs a sub-500ms heuristic risk score
+                with asynchronous AI coaching and an automatic recovery block scheduler.
+              </p>
+              <ul class="tag-list" aria-label="Drift technology stack">
+                <li class="tag">FastAPI</li>
+                <li class="tag">React 18</li>
+                <li class="tag">TypeScript</li>
+                <li class="tag">Gemini 1.5 Flash</li>
+                <li class="tag">PostgreSQL / SQLite</li>
+                <li class="tag">Docker</li>
+              </ul>
+            </div>
+
+            <div class="project-row__meta">
+              <div class="project-row__preview" aria-hidden="true">
+                <svg class="project-row__schematic" viewBox="0 0 240 130" fill="none">
+                  <rect x="28" y="24" width="184" height="82" rx="4" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.45"/>
+                  <line x1="28" y1="50" x2="212" y2="50" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.3"/>
+                  <line x1="28" y1="78" x2="212" y2="78" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.3"/>
+                  <rect x="40" y="32" width="56" height="12" rx="2" fill="#A5A486" fill-opacity="0.55" stroke="currentColor" stroke-width="0.9"/>
+                  <rect x="112" y="58" width="64" height="14" rx="2" stroke="#737A50" stroke-width="1.1" stroke-dasharray="3 2"/>
+                  <rect x="70" y="84" width="76" height="14" rx="2" fill="#D9CFBA" stroke="currentColor" stroke-width="0.9"/>
+                </svg>
+                <span class="project-row__preview-label">Rescue Blocks · Risk Engine</span>
+              </div>
+              <div class="project-row__footer">
+                <a class="link-underline link-underline--planned" role="link" aria-disabled="true" title="Detailed case study planned for Milestone 04">
+                  Case study · M04
+                </a>
+                <div class="project-row__links">
+                  <a class="link-underline" href="https://github.com/NavniMahendroo/Vibe2Ship" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 03 / PORTFOLIO -->
+          <li class="project-row" data-reveal>
+            <div class="project-row__aside">
+              <span class="project-row__num">03</span>
+              <span class="mono-label">Creative Engineering</span>
+              <span class="tag tag--status">In Progress</span>
+            </div>
+
+            <div class="project-row__body">
+              <div class="project-row__header">
+                <h3 class="project-row__title">Portfolio</h3>
+                <span class="project-row__subtitle">An editorial digital universe crafted from first principles without UI frameworks.</span>
+              </div>
+              <p class="project-row__summary">
+                Designed and engineered with semantic HTML5, layered custom CSS3, and progressive
+                vanilla ES modules. An isolated WebGL integration bridge prepares this site for a
+                custom Three.js floating moss island and 3D chibi avatar in upcoming milestones.
+              </p>
+              <ul class="tag-list" aria-label="Portfolio technology stack">
+                <li class="tag">HTML5</li>
+                <li class="tag">CSS3 (@layer)</li>
+                <li class="tag">Vanilla JS (ESM)</li>
+                <li class="tag">SVG Illustration</li>
+                <li class="tag">Three.js (Planned M02)</li>
+              </ul>
+            </div>
+
+            <div class="project-row__meta">
+              <div class="project-row__preview" aria-hidden="true">
+                <svg class="project-row__schematic" viewBox="0 0 240 130" fill="none">
+                  <circle cx="120" cy="64" r="40" stroke="#A5A486" stroke-width="0.9" stroke-dasharray="2.5 4"/>
+                  <path d="M74 74c14-11 30-15 46-15s32 4 46 15c-10 10-26 14-46 14s-36-4-46-14Z" fill="#A5A486" fill-opacity="0.45" stroke="currentColor" stroke-width="1.1"/>
+                  <path d="M120 59c0-10 5-17 12-20-1 8-5 15-12 20Z" fill="#737A50" stroke="currentColor" stroke-width="1"/>
+                  <circle cx="120" cy="44" r="10" stroke="#737A50" stroke-width="0.9" stroke-dasharray="3 3"/>
+                </svg>
+                <span class="project-row__preview-label">Milestone 01 · Active Build</span>
+              </div>
+              <div class="project-row__footer">
+                <a class="link-underline link-underline--planned" role="link" aria-disabled="true" title="Detailed case study planned for Milestone 04">
+                  Case study · M04
+                </a>
+                <div class="project-row__links">
+                  <a class="link-underline" href="https://github.com/NavniMahendroo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 04 / NEXUS -->
+          <li class="project-row" data-reveal>
+            <div class="project-row__aside">
+              <span class="project-row__num">04</span>
+              <span class="mono-label">Humanitarian Logistics</span>
+              <span class="mono-value">Geospatial &amp; ML</span>
+            </div>
+
+            <div class="project-row__body">
+              <div class="project-row__header">
+                <h3 class="project-row__title">Nexus</h3>
+                <span class="project-row__subtitle">Intelligent disaster relief aggregation and volunteer-to-task matching engine.</span>
+              </div>
+              <p class="project-row__summary">
+                Aggregates unstructured field need reports, ranks urgency with time-decay scoring, and
+                flags semantic duplicates using sentence embeddings within a 20 km spatial radius.
+                Coordinates relief volunteers to verified tasks via pluggable Greedy and optimal
+                Hungarian matching strategies.
+              </p>
+              <ul class="tag-list" aria-label="Nexus technology stack">
+                <li class="tag">FastAPI</li>
+                <li class="tag">PostgreSQL / PostGIS</li>
+                <li class="tag">Sentence Transformers</li>
+                <li class="tag">React (Vite)</li>
+                <li class="tag">Leaflet</li>
+                <li class="tag">Tailwind CSS</li>
+              </ul>
+            </div>
+
+            <div class="project-row__meta">
+              <div class="project-row__preview" aria-hidden="true">
+                <svg class="project-row__schematic" viewBox="0 0 240 130" fill="none">
+                  <circle cx="62" cy="42" r="5" fill="#A5A486" stroke="currentColor" stroke-width="1"/>
+                  <circle cx="62" cy="88" r="5" fill="#A5A486" stroke="currentColor" stroke-width="1"/>
+                  <circle cx="178" cy="36" r="5" stroke="currentColor" stroke-width="1.1"/>
+                  <circle cx="178" cy="65" r="5" fill="#D9CFBA" stroke="currentColor" stroke-width="1.1"/>
+                  <circle cx="178" cy="94" r="5" stroke="currentColor" stroke-width="1.1"/>
+                  <path d="M67 42l106 23M67 88l106-52" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M67 42h106M67 88l106 6" stroke="#A5A486" stroke-width="0.85" stroke-dasharray="3 3"/>
+                  <circle cx="120" cy="65" r="34" stroke="#737A50" stroke-width="0.8" stroke-dasharray="2 4"/>
+                </svg>
+                <span class="project-row__preview-label">Spatial Deduplication · Matching</span>
+              </div>
+              <div class="project-row__footer">
+                <a class="link-underline link-underline--planned" role="link" aria-disabled="true" title="Detailed case study planned for Milestone 04">
+                  Case study · M04
+                </a>
+                <div class="project-row__links">
+                  <a class="link-underline" href="https://github.com/NavniMahendroo/Nexus" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 05 / COALGUARD -->
+          <li class="project-row" data-reveal>
+            <div class="project-row__aside">
+              <span class="project-row__num">05</span>
+              <span class="mono-label">Industrial Governance</span>
+              <span class="mono-value">SIH PS26024</span>
+            </div>
+
+            <div class="project-row__body">
+              <div class="project-row__header">
+                <h3 class="project-row__title">CoalGuard</h3>
+                <span class="project-row__subtitle">Multi-role mine safety, compliance, and field inspection governance platform.</span>
+              </div>
+              <p class="project-row__summary">
+                Connects workers, safety officers, corporate managers, regulators, and admins across
+                mine-scoped permissions with offline IndexedDB inspection sync. Integrates a decoupled
+                AI service for YOLOv8 PPE checks, Isolation Forest sensor anomalies, and ChromaDB/Groq
+                regulatory RAG, alongside a Solidity Sepolia audit microservice.
+              </p>
+              <ul class="tag-list" aria-label="CoalGuard technology stack">
+                <li class="tag">React &amp; TypeScript</li>
+                <li class="tag">FastAPI &amp; Beanie</li>
+                <li class="tag">MongoDB</li>
+                <li class="tag">YOLOv8 &amp; PyTorch</li>
+                <li class="tag">ChromaDB &amp; Groq</li>
+                <li class="tag">Solidity / web3.py</li>
+              </ul>
+            </div>
+
+            <div class="project-row__meta">
+              <div class="project-row__preview" aria-hidden="true">
+                <svg class="project-row__schematic" viewBox="0 0 240 130" fill="none">
+                  <rect x="28" y="38" width="46" height="24" rx="3" stroke="currentColor" stroke-width="1"/>
+                  <rect x="97" y="22" width="46" height="24" rx="3" fill="#A5A486" fill-opacity="0.4" stroke="currentColor" stroke-width="1"/>
+                  <rect x="97" y="74" width="46" height="24" rx="3" stroke="#737A50" stroke-width="1"/>
+                  <rect x="166" y="38" width="46" height="24" rx="3" stroke="currentColor" stroke-width="1"/>
+                  <path d="M74 50h23M143 34h23M120 46v28" stroke="#737A50" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+                </svg>
+                <span class="project-row__preview-label">5-Role RBAC · AI Microservice</span>
+              </div>
+              <div class="project-row__footer">
+                <a class="link-underline link-underline--planned" role="link" aria-disabled="true" title="Detailed case study planned for Milestone 04">
+                  Case study · M04
+                </a>
+                <div class="project-row__links">
+                  <a class="link-underline" href="https://github.com/saumy-github/sih26" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03 / ENGINEERING SKILLS & TECHNICAL EXPERTISE -->
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="container grid-12">
+        <div class="col-left-4" data-reveal>
+          <div class="section-header">
+            <div class="section-header__kicker">
+              <span class="section-header__rule" aria-hidden="true"></span>
+              <span class="mono-label">03 / Engineering</span>
+            </div>
+            <h2 id="skills-title" class="heading-section">
+              Technical <em>Craft</em> &amp; Stack
+            </h2>
+          </div>
+
+          <p class="prose">
+            Rooted in computer science fundamentals—data structures, algorithms, operating systems,
+            and clean service boundaries—paired with practical full-stack and applied AI execution.
+          </p>
+        </div>
+
+        <div class="col-right-7">
+          <div class="skills-grid">
+            <article class="skill-group" data-reveal>
+              <div class="skill-group__head">
+                <span class="mono-label">Core Languages</span>
+                <span class="skill-group__num">01</span>
+              </div>
+              <h3 class="heading-sub">Programming &amp; Querying</h3>
+              <p class="skill-group__desc">
+                Competitive problem-solving in C++, ML and backend services in Python, and typed web applications.
+              </p>
+              <ul class="tag-list">
+                <li class="tag">C++</li>
+                <li class="tag">Python</li>
+                <li class="tag">JavaScript</li>
+                <li class="tag">TypeScript</li>
+                <li class="tag">SQL</li>
+                <li class="tag">Java</li>
+              </ul>
+            </article>
+
+            <article class="skill-group" data-reveal>
+              <div class="skill-group__head">
+                <span class="mono-label">Backend &amp; Persistence</span>
+                <span class="skill-group__num">02</span>
+              </div>
+              <h3 class="heading-sub">APIs, Microservices &amp; Data</h3>
+              <p class="skill-group__desc">
+                Async REST &amp; WebSocket services, multi-database fallbacks, spatial indexing, and containerization.
+              </p>
+              <ul class="tag-list">
+                <li class="tag">FastAPI</li>
+                <li class="tag">PostgreSQL / PostGIS</li>
+                <li class="tag">SQLite (WAL)</li>
+                <li class="tag">MongoDB</li>
+                <li class="tag">REST &amp; WebSockets</li>
+                <li class="tag">Docker</li>
+              </ul>
+            </article>
+
+            <article class="skill-group" data-reveal>
+              <div class="skill-group__head">
+                <span class="mono-label">AI, Vision &amp; Forecasting</span>
+                <span class="skill-group__num">03</span>
+              </div>
+              <h3 class="heading-sub">Applied ML &amp; Research</h3>
+              <p class="skill-group__desc">
+                Deep learning vision models, time-series forecasting, semantic embeddings, and grounded RAG pipelines.
+              </p>
+              <ul class="tag-list">
+                <li class="tag">PyTorch</li>
+                <li class="tag">YOLOv8</li>
+                <li class="tag">scikit-learn</li>
+                <li class="tag">Prophet</li>
+                <li class="tag">ChromaDB / Embeddings</li>
+                <li class="tag">Gemini &amp; LLM Apps</li>
+              </ul>
+            </article>
+
+            <article class="skill-group" data-reveal>
+              <div class="skill-group__head">
+                <span class="mono-label">Frontend &amp; CS Core</span>
+                <span class="skill-group__num">04</span>
+              </div>
+              <h3 class="heading-sub">Interfaces &amp; Foundations</h3>
+              <p class="skill-group__desc">
+                Platform-native HTML/CSS/ESM, React SPAs, algorithmic optimization, and accessibility standards.
+              </p>
+              <ul class="tag-list">
+                <li class="tag">HTML5 &amp; CSS3</li>
+                <li class="tag">React (Vite)</li>
+                <li class="tag">Three.js (Planned)</li>
+                <li class="tag">DSA &amp; DAA</li>
+                <li class="tag">Operating Systems</li>
+                <li class="tag">Git &amp; Linux</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / UI/UX & DESIGN THINKING -->
+    <section id="design" class="section section--surface" aria-labelledby="design-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header__kicker">
+            <span class="section-header__rule" aria-hidden="true"></span>
+            <span class="mono-label">04 / UI/UX &amp; Design Thinking</span>
+          </div>
+          <h2 id="design-title" class="sr-only">UI/UX and Design Thinking</h2>
+        </div>
+
+        <blockquote class="pull-quote design-manifesto__quote" data-reveal>
+          “Good product design pairs honest engineering constraints with human empathy—never hiding
+          complexity behind noise, and never breaking when real-world conditions degrade.”
+        </blockquote>
+
+        <div class="design-pillars">
+          <article class="design-pillar" data-reveal>
+            <span class="mono-label">Principle 01 · Product Trade-Offs</span>
+            <h3 class="heading-sub">Progressive &amp; Explainable Systems</h3>
+            <p class="design-pillar__text">
+              From tiered forecasting (heuristic on day one, Prophet as history grows) to explainable
+              sub-500ms risk heuristics, users should receive immediate value without opaque black boxes.
+            </p>
+          </article>
+
+          <article class="design-pillar" data-reveal>
+            <span class="mono-label">Principle 02 · Behavioral UX</span>
+            <h3 class="heading-sub">Intentional Friction &amp; Low Noise</h3>
+            <p class="design-pillar__text">
+              Friction belongs where reflection helps—like requiring a brief justification before
+              slipping a deadline—while alerts and interventions stay strictly ranked to avoid notification fatigue.
+            </p>
+          </article>
+
+          <article class="design-pillar" data-reveal>
+            <span class="mono-label">Principle 03 · Inclusive Resilience</span>
+            <h3 class="heading-sub">Graceful Fallbacks &amp; Accessibility</h3>
+            <p class="design-pillar__text">
+              Whether through deterministic AI fallbacks, offline inspection queues, trilingual
+              guidance, or keyboard-first web craft, software should remain dependable for everyone.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / RESEARCH & ACHIEVEMENTS (SCANNABLE EDITORIAL INDEX) -->
+    <section id="research" class="section" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header__kicker">
+            <span class="section-header__rule" aria-hidden="true"></span>
+            <span class="mono-label">05 / Research &amp; Achievements</span>
+          </div>
+          <h2 id="research-title" class="heading-section">
+            Research, Hackathons &amp; <em>Credentials</em>
+          </h2>
+        </div>
+
+        <ol class="ledger">
+          <li class="ledger__row" data-reveal>
+            <div class="ledger__period">
+              <span class="ledger__year">Research</span>
+              <span class="mono-label">CV &amp; Optimization</span>
+            </div>
+            <div>
+              <h3 class="ledger__title">S2UNet-Enhanced &amp; Metaheuristic Benchmarking</h3>
+              <ul class="ledger__list">
+                <li>Re-implemented and enhanced the S2UNet Retinex unfolding network (Cosine Annealing, 16×16 local color constancy, adaptive gamma prior) across paired and unpaired low-light benchmarks.</li>
+                <li>Benchmarked the Chaotic Gazelle Optimization Algorithm against standard metaheuristic optimizers across mathematical test functions.</li>
+              </ul>
+            </div>
+            <span class="tag ledger__status">NSUT Research</span>
+          </li>
+
+          <li class="ledger__row" data-reveal>
+            <div class="ledger__period">
+              <span class="ledger__year">2025 — 2026</span>
+              <span class="mono-label">National Hackathons</span>
+            </div>
+            <div>
+              <h3 class="ledger__title">4× National Hackathon Recognitions</h3>
+              <ul class="ledger__list">
+                <li>Finalist — Adobe Express Hackathon (2026)</li>
+                <li>Top 50 Semifinalist — NatWest Code for Purpose Hackathon (2026)</li>
+                <li>Semifinalist — ET AI Hackathon (2026)</li>
+                <li>National Qualifier — Smart India Hackathon (SIH 2025)</li>
+              </ul>
+            </div>
+            <span class="tag ledger__status">Finalist &amp; Semifinalist</span>
+          </li>
+
+          <li class="ledger__row" data-reveal>
+            <div class="ledger__period">
+              <span class="ledger__year">Ongoing</span>
+              <span class="mono-label">Algorithms &amp; OSS</span>
+            </div>
+            <div>
+              <h3 class="ledger__title">Competitive Programming &amp; Open Source</h3>
+              <ul class="ledger__list">
+                <li>Codeforces Pupil rank (<code>astar01</code>) &amp; 300+ algorithmic problems solved on LeetCode (<code>Navni_1907</code>).</li>
+                <li>Technical contributor in GirlScript Summer of Code (GSSoC).</li>
+              </ul>
+            </div>
+            <span class="tag ledger__status">Codeforces Pupil</span>
+          </li>
+
+          <li class="ledger__row" data-reveal>
+            <div class="ledger__period">
+              <span class="ledger__year">Programs</span>
+              <span class="mono-label">Leadership &amp; Certs</span>
+            </div>
+            <div>
+              <h3 class="ledger__title">Certifications &amp; Campus Leadership</h3>
+              <ul class="ledger__list">
+                <li>McKinsey Forward Program · SheFi Scholar (Season 16) · NVIDIA Building LLM Applications With Prompt Engineering.</li>
+                <li>On-ground logistics coordination for Moksha ’24 at NSUT.</li>
+              </ul>
+            </div>
+            <span class="tag ledger__status">Verified Credentials</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 06 / CONTACT -->
+    <section id="contact" class="section section--compact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact__card" data-reveal>
+          <div class="section-header" style="margin-bottom: var(--space-4);">
+            <div class="section-header__kicker">
+              <span class="section-header__rule" aria-hidden="true"></span>
+              <span class="mono-label">06 / Contact</span>
+            </div>
+            <h2 id="contact-title" class="heading-section">
+              Say hello—I’d love to <em>connect</em>.
+            </h2>
+          </div>
+
+          <p class="prose-lead">
+            I’m currently looking for Software Engineering and Product internships, and I’m always
+            happy to talk about thoughtful systems, computer vision research, UI/UX craft, or
+            creative web projects.
+          </p>
+
+          <a class="contact__email" href="mailto:navni1912@gmail.com">
+            navni1912@gmail.com
+          </a>
+
+          <ul class="contact__channels" aria-label="External profiles">
+            <li>
+              <a class="link-underline" href="https://github.com/NavniMahendroo" target="_blank" rel="noopener noreferrer">
+                GitHub · NavniMahendroo ↗
+              </a>
+            </li>
+            <li>
+              <a class="link-underline" href="https://codeforces.com/profile/astar01" target="_blank" rel="noopener noreferrer">
+                Codeforces · astar01 ↗
+              </a>
+            </li>
+            <li>
+              <a class="link-underline" href="https://leetcode.com/u/Navni_1907" target="_blank" rel="noopener noreferrer">
+                LeetCode · Navni_1907 ↗
+              </a>
+            </li>
+            <!-- REPLACE: Verify exact LinkedIn URL slug before publishing -->
+            <li>
+              <a class="link-underline" href="#contact" aria-label="LinkedIn URL pending verification">
+                LinkedIn · Verify URL
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="mono-label">© <span data-current-year>2026</span> Navni Mahendroo · Delhi, India</p>
+      <p class="mono-label">Handcrafted with semantic HTML, CSS &amp; Vanilla JS</p>
+    </div>
+  </footer>
+</body>
+</html>
