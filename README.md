@@ -40,7 +40,7 @@ Personal portfolio of **Navni Mahendroo**, built from scratch with semantic HTML
 4. **Engineering** — Core languages, backend & persistence, applied AI/vision/forecasting, and frontend/CS foundations
 5. **UI/UX & Design Thinking** — Progressive/explainable systems, intentional behavioral UX, and inclusive resilience
 6. **Research & Achievements** — S2UNet-Enhanced & Chaotic Gazelle Optimization research, 4× national hackathon recognitions, competitive programming (`astar01` / `Navni_1907`), GSSoC, Moksha ’24, and certifications
-7. **Contact** — Email (`navni1912@gmail.com`), GitHub (`NavniMahendroo`), Codeforces, LeetCode, and editable LinkedIn link
+7. **Contact** — Email (`navni1912@gmail.com`), GitHub (`NavniMahendroo`), Codeforces, LeetCode, and LinkedIn (`navnimahendroo`)
 
 ---
 
