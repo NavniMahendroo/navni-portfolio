@@ -93,7 +93,7 @@ export class WorldEngine {
     this.camera.aspect = aspect;
 
     // Pull back slightly on very narrow viewports so the island keeps generous side margins
-    const baseDistance = 5.65;
+    const baseDistance = 6.35;
     const distance = aspect < 0.78 ? baseDistance / Math.max(0.62, aspect / 0.78) : baseDistance;
 
     this.camera.position.set(0, 1.38, distance);
@@ -276,7 +276,7 @@ export class WorldEngine {
 
     this.envRenderTarget = pmrem.fromScene(envScene, 0.04);
     this.scene.environment = this.envRenderTarget.texture;
-    this.scene.environmentIntensity = 0.24;
+    this.scene.environmentIntensity = 0.3;
 
     skyDomeGeo.dispose();
     skyDomeMat.dispose();

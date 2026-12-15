@@ -172,13 +172,14 @@ function createMossAlbedoTexture() {
         Math.sin(v) * 2.1 - 1.7,
         3
       );
-      const fine = (seededRandom(x * 89 + y * 613) - 0.5) * 0.11;
-      const lum = Math.max(0.74, Math.min(1.0, 0.87 + mottle * 0.14 + fine));
-      const warmTint = mottle > 0.08 ? 1.03 : 0.97;
+      const fine = (seededRandom(x * 89 + y * 613) - 0.5) * 0.16;
+      const fibers = Math.sin(u * 23 + Math.sin(v * 7) * 1.8) * 0.018;
+      const lum = Math.max(0.68, Math.min(1.0, 0.84 + mottle * 0.2 + fine + fibers));
+      const warmTint = mottle > 0.08 ? 1.05 : 0.95;
       const idx = (y * size + x) * 4;
-      data[idx] = Math.min(255, Math.round(lum * 250 * warmTint));
-      data[idx + 1] = Math.min(255, Math.round(lum * 253));
-      data[idx + 2] = Math.min(255, Math.round(lum * 234));
+      data[idx] = Math.min(255, Math.round(lum * 236 * warmTint));
+      data[idx + 1] = Math.min(255, Math.round(lum * 246));
+      data[idx + 2] = Math.min(255, Math.round(lum * (mottle < -0.1 ? 204 : 220)));
       data[idx + 3] = 255;
     }
   }
@@ -188,7 +189,7 @@ function createMossAlbedoTexture() {
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.RepeatWrapping;
-  texture.repeat.set(3, 3);
+  texture.repeat.set(4, 4);
   return texture;
 }
 
@@ -208,10 +209,18 @@ function createRockStrataTexture() {
     for (let x = 0; x < size; x++) {
       const u = (x / size) * Math.PI * 2;
       const v = (y / size) * Math.PI * 2;
-      const n = fbm3D(Math.cos(u) * 1.9 + 2.2, Math.sin(v) * 4.2, Math.sin(u) * 1.9, 3);
-      const strata = 0.5 + 0.35 * Math.sin(v * 5.0 + n * 2.8);
+      const n = fbm3D(
+        Math.cos(u) * 3.1 + Math.sin(v) * 0.75 + 2.2,
+        Math.sin(v) * 3.2 + Math.sin(u) * 1.4,
+        Math.sin(u) * 3.1 - Math.cos(v) * 0.7,
+        3
+      );
+      const strata =
+        0.5 +
+        0.22 * Math.sin(v * 4.3 + n * 4.2 + Math.sin(u * 2.5 + n) * 0.65) +
+        0.08 * Math.sin(v * 8.6 + n * 6.0 + u * 1.4);
       const grit = (seededRandom(x * 197 + y * 449) - 0.5) * 0.15;
-      const shade = Math.max(0.68, Math.min(1.0, 0.78 + strata * 0.2 + grit));
+      const shade = Math.max(0.76, Math.min(1.0, 0.88 + (strata - 0.5) * 0.24 + grit * 0.35));
       const idx = (y * size + x) * 4;
       data[idx] = Math.round(shade * 255);
       data[idx + 1] = Math.round(shade * 246);
@@ -379,7 +388,8 @@ function footprintRadius(angle) {
     0.14 * Math.sin(angle * 2.0 + 0.55) +
     0.095 * Math.cos(angle * 3.0 - 1.15) +
     0.055 * Math.sin(angle * 5.0 + 1.65) +
-    0.025 * Math.cos(angle * 7.0 - 0.6);
+    0.025 * Math.cos(angle * 7.0 - 0.6) +
+    0.016 * Math.sin(angle * 9.0 + 0.85);
   return BASE_RADIUS * ellip * lobes;
 }
 
@@ -430,7 +440,8 @@ function sampleMossHeight(x, z) {
   const undulation =
     0.022 * Math.sin(x * 3.9 + 0.4) * Math.cos(z * 3.5 - 0.5) +
     0.014 * Math.cos((x - z) * 5.6) +
-    0.008 * Math.sin(x * 10.6 + z * 8.2) * Math.cos(x * 9.1 - z * 10.4);
+    0.009 * Math.sin(x * 10.6 + z * 8.2) * Math.cos(x * 9.1 - z * 10.4) +
+    0.004 * Math.sin(x * 21.3 - z * 17.8);
 
   const dome = 0.15 * (1.0 - Math.pow(Math.min(rNorm, 1.0), 2.2));
 
@@ -541,9 +552,9 @@ function createMossCanopy(mossAlbedo, mossBump, mossRoughness, aoAnchors, dispos
     vertexColors: true,
     map: mossAlbedo,
     bumpMap: mossBump,
-    bumpScale: 0.028,
+    bumpScale: 0.044,
     roughnessMap: mossRoughness,
-    roughness: 1.0,
+    roughness: 0.94,
     metalness: 0.0,
     envMapIntensity: 0.4,
   });
@@ -637,8 +648,19 @@ function createTaperedTubeGeometry(
  */
 function buildBlossomSprigGeometry() {
   const parts = [];
+  const petalPalette = [0xffe6e2, 0xf6d8d8, 0xfff0e5, 0xebc5ce, 0xf5ded1];
   for (let p = 0; p < 5; p++) {
     const petal = buildRoundPetalGeometry({ tintTip: true });
+    const petalColor = new THREE.Color(petalPalette[p]);
+    const colors = petal.getAttribute("color");
+    for (let i = 0; i < colors.count; i++) {
+      colors.setXYZ(
+        i,
+        colors.getX(i) * petalColor.r,
+        colors.getY(i) * petalColor.g,
+        colors.getZ(i) * petalColor.b
+      );
+    }
     const irregular = 0.84 + (p % 2) * 0.14;
     petal.scale(irregular, irregular, irregular);
     petal.rotateX(0.32 + (p % 2) * 0.1);
@@ -661,7 +683,7 @@ function buildBlossomSprigGeometry() {
 /**
  * Signature miniature bonsai-sakura tree perched on the back-left knoll:
  * - Sculpted fluted S-curve trunk, flared mossy roots & spreading secondary/tertiary twigs
- * - Open, airy layered canopy of ~496 individual sakura blossoms (no solid blob spheres!)
+ * - Open, airy layered canopy of individually modeled, branch-facing sakura blossoms
  * - Soft sage inner foliage sprigs, swaying blossom garlands & airborne drifting petals
  */
 function createSignatureTree(barkBump, _mossBump, disposables) {
@@ -672,7 +694,7 @@ function createSignatureTree(barkBump, _mossBump, disposables) {
   const treeZ = -0.18;
   const baseY = sampleMossHeight(treeX, treeZ) - 0.025;
   group.position.set(treeX, baseY, treeZ);
-  group.scale.setScalar(1.07);
+  group.scale.setScalar(1.1);
 
   const barkMat = new THREE.MeshStandardMaterial({
     vertexColors: true,
@@ -812,6 +834,49 @@ function createSignatureTree(barkBump, _mossBump, disposables) {
       rEnd: 0.002,
       palette: [0x55473a, 0x4a3e33, 0x41362c],
     },
+    // Fine flowering tips branching from the main boughs
+    {
+      pts: [[-0.13, 0.35, -0.055], [-0.18, 0.405, -0.11], [-0.225, 0.44, -0.13]],
+      rStart: 0.0048,
+      rEnd: 0.0011,
+      radSegs: 5,
+      palette: [0x55473a, 0x4a3e33, 0x41362c],
+    },
+    {
+      pts: [[-0.21, 0.38, -0.075], [-0.27, 0.395, -0.12], [-0.3, 0.43, -0.16]],
+      rStart: 0.0041,
+      rEnd: 0.001,
+      radSegs: 5,
+      palette: [0x55473a, 0x4a3e33, 0x41362c],
+    },
+    {
+      pts: [[-0.13, 0.405, 0.045], [-0.12, 0.46, 0.095], [-0.155, 0.485, 0.125]],
+      rStart: 0.0045,
+      rEnd: 0.001,
+      radSegs: 5,
+      palette: [0x55473a, 0x4a3e33, 0x41362c],
+    },
+    {
+      pts: [[0.08, 0.38, 0.045], [0.12, 0.43, 0.105], [0.16, 0.45, 0.135]],
+      rStart: 0.0045,
+      rEnd: 0.001,
+      radSegs: 5,
+      palette: [0x55473a, 0x4a3e33, 0x41362c],
+    },
+    {
+      pts: [[0.2, 0.405, 0.105], [0.255, 0.435, 0.16], [0.29, 0.465, 0.18]],
+      rStart: 0.0043,
+      rEnd: 0.001,
+      radSegs: 5,
+      palette: [0x55473a, 0x4a3e33, 0x41362c],
+    },
+    {
+      pts: [[0.13, 0.43, -0.015], [0.18, 0.48, -0.055], [0.21, 0.515, -0.09]],
+      rStart: 0.004,
+      rEnd: 0.0009,
+      radSegs: 5,
+      palette: [0x55473a, 0x4a3e33, 0x41362c],
+    },
     // 5 mossy root buttresses gripping the knoll naturally
     {
       pts: [
@@ -865,6 +930,7 @@ function createSignatureTree(barkBump, _mossBump, disposables) {
     },
   ];
 
+  const branchGeometries = [];
   branchSpecs.forEach((b) => {
     const curve = new THREE.CatmullRomCurve3(b.pts.map((p) => new THREE.Vector3(...p)));
     const geo = createTaperedTubeGeometry(
@@ -876,36 +942,42 @@ function createSignatureTree(barkBump, _mossBump, disposables) {
       b.palette,
       b.flute || 0
     );
-    disposables.push(geo);
-    const mesh = new THREE.Mesh(geo, barkMat);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    group.add(mesh);
+    branchGeometries.push(geo);
   });
+  const branchGeo = mergeGeometriesSimple(branchGeometries);
+  disposables.push(branchGeo);
+  const branchMesh = new THREE.Mesh(branchGeo, barkMat);
+  branchMesh.castShadow = true;
+  branchMesh.receiveShadow = true;
+  group.add(branchMesh);
 
   // Volumetric blossom cluster centers tied directly to twig tips (no solid mesh blobs!)
   const blossomClusters = [
-    { pos: [-0.018, 0.512, -0.088], rx: 0.112, ry: 0.06, rz: 0.095, count: 52, warmBias: 0.78 },
-    { pos: [-0.092, 0.506, 0.016], rx: 0.092, ry: 0.05, rz: 0.082, count: 44, warmBias: 0.68 },
-    { pos: [0.052, 0.458, -0.012], rx: 0.1, ry: 0.052, rz: 0.086, count: 44, warmBias: 0.64 },
-    { pos: [-0.158, 0.432, 0.058], rx: 0.09, ry: 0.048, rz: 0.078, count: 42, warmBias: 0.48 },
-    { pos: [-0.238, 0.4, -0.048], rx: 0.098, ry: 0.05, rz: 0.084, count: 46, warmBias: 0.36 },
-    { pos: [-0.168, 0.356, -0.068], rx: 0.088, ry: 0.044, rz: 0.074, count: 38, warmBias: 0.32 },
-    { pos: [0.205, 0.47, -0.035], rx: 0.094, ry: 0.05, rz: 0.082, count: 46, warmBias: 0.84 },
-    { pos: [0.272, 0.456, 0.066], rx: 0.094, ry: 0.05, rz: 0.082, count: 48, warmBias: 0.86 },
-    { pos: [0.246, 0.41, 0.13], rx: 0.09, ry: 0.046, rz: 0.08, count: 42, warmBias: 0.78 },
-    { pos: [0.154, 0.482, -0.068], rx: 0.088, ry: 0.046, rz: 0.078, count: 40, warmBias: 0.7 },
-    { pos: [-0.065, 0.344, 0.114], rx: 0.07, ry: 0.038, rz: 0.064, count: 30, warmBias: 0.56 },
-    { pos: [0.118, 0.36, 0.062], rx: 0.072, ry: 0.038, rz: 0.064, count: 26, warmBias: 0.46 },
+    { pos: [-0.018, 0.512, -0.088], rx: 0.104, ry: 0.056, rz: 0.09, count: 38, warmBias: 0.78 },
+    { pos: [-0.092, 0.506, 0.016], rx: 0.086, ry: 0.047, rz: 0.078, count: 34, warmBias: 0.68 },
+    { pos: [0.052, 0.458, -0.012], rx: 0.094, ry: 0.049, rz: 0.082, count: 35, warmBias: 0.64 },
+    { pos: [-0.158, 0.432, 0.058], rx: 0.082, ry: 0.044, rz: 0.073, count: 31, warmBias: 0.48 },
+    { pos: [-0.238, 0.4, -0.048], rx: 0.09, ry: 0.046, rz: 0.078, count: 33, warmBias: 0.36 },
+    { pos: [-0.168, 0.356, -0.068], rx: 0.08, ry: 0.04, rz: 0.068, count: 28, warmBias: 0.32 },
+    { pos: [0.205, 0.47, -0.035], rx: 0.086, ry: 0.046, rz: 0.076, count: 34, warmBias: 0.84 },
+    { pos: [0.272, 0.456, 0.066], rx: 0.086, ry: 0.046, rz: 0.076, count: 35, warmBias: 0.86 },
+    { pos: [0.246, 0.41, 0.13], rx: 0.082, ry: 0.042, rz: 0.073, count: 31, warmBias: 0.78 },
+    { pos: [0.154, 0.482, -0.068], rx: 0.08, ry: 0.042, rz: 0.07, count: 30, warmBias: 0.7 },
+    { pos: [-0.065, 0.344, 0.114], rx: 0.064, ry: 0.035, rz: 0.058, count: 24, warmBias: 0.56 },
+    { pos: [0.118, 0.36, 0.062], rx: 0.066, ry: 0.035, rz: 0.058, count: 22, warmBias: 0.46 },
   ];
 
   const totalFlorets = blossomClusters.reduce((sum, c) => sum + c.count, 0);
   const floretGeo = buildBlossomSprigGeometry();
-  const floretMat = new THREE.MeshStandardMaterial({
+  const floretMat = new THREE.MeshPhysicalMaterial({
     vertexColors: true,
-    roughness: 0.8,
+    roughness: 0.9,
     metalness: 0.0,
-    envMapIntensity: 0.46,
+    envMapIntensity: 0.32,
+    emissive: 0x18090d,
+    emissiveIntensity: 0.16,
+    sheen: 0.16,
+    sheenColor: new THREE.Color(0xf3cbd2),
     side: THREE.DoubleSide,
   });
   const floretMesh = new THREE.InstancedMesh(floretGeo, floretMat, totalFlorets);
@@ -914,6 +986,8 @@ function createSignatureTree(barkBump, _mossBump, disposables) {
 
   const dummy = new THREE.Object3D();
   const color = new THREE.Color();
+  const blossomUp = new THREE.Vector3(0, 1, 0);
+  const blossomOut = new THREE.Vector3();
   const warmSunPalette = [0xfff8eb, 0xfadadd, 0xf6ceba, 0xfceee5, 0xeea4ab];
   const shadedInnerPalette = [0xe3949c, 0xcf8e98, 0xdfa7b2, 0xf0d2cb, 0xc4a4be];
 
@@ -924,19 +998,28 @@ function createSignatureTree(barkBump, _mossBump, disposables) {
       const theta = seededRandom(seed * 7 + 3) * Math.PI * 2;
       const cosPhi = 2 * seededRandom(seed * 7 + 5) - 1;
       const sinPhi = Math.sqrt(Math.max(0, 1 - cosPhi * cosPhi));
-      const radiusFactor = 0.22 + 0.8 * Math.pow(seededRandom(seed * 11 + 2), 0.6);
+      const radiusFactor =
+        (0.18 + 0.82 * Math.sqrt(seededRandom(seed * 11 + 2))) *
+        (1 + 0.12 * Math.sin(theta * 2 + cIdx * 0.8) + 0.07 * Math.cos(theta * 3 - cIdx));
+      const offsetX = sinPhi * Math.cos(theta) * cluster.rx * radiusFactor;
+      const offsetY = cosPhi * cluster.ry * radiusFactor;
+      const offsetZ = sinPhi * Math.sin(theta) * cluster.rz * radiusFactor;
 
-      const px = cluster.pos[0] + sinPhi * Math.cos(theta) * cluster.rx * radiusFactor;
-      const py = cluster.pos[1] + cosPhi * cluster.ry * radiusFactor;
-      const pz = cluster.pos[2] + sinPhi * Math.sin(theta) * cluster.rz * radiusFactor;
+      const px = cluster.pos[0] + offsetX;
+      const py = cluster.pos[1] + offsetY;
+      const pz = cluster.pos[2] + offsetZ;
 
       dummy.position.set(px, py, pz);
-      dummy.rotation.set(
-        (seededRandom(seed * 13 + 1) - 0.5) * 1.9,
-        seededRandom(seed * 13 + 2) * Math.PI * 2,
-        (seededRandom(seed * 13 + 3) - 0.5) * 1.9
-      );
-      const s = 0.82 + seededRandom(seed * 17 + 7) * 0.66;
+      blossomOut.set(
+        offsetX / cluster.rx,
+        offsetY / cluster.ry,
+        offsetZ / cluster.rz
+      ).normalize();
+      dummy.quaternion.setFromUnitVectors(blossomUp, blossomOut);
+      dummy.rotateY(seededRandom(seed * 13 + 2) * Math.PI * 2);
+      dummy.rotateX((seededRandom(seed * 13 + 1) - 0.5) * 0.42);
+      dummy.rotateZ((seededRandom(seed * 13 + 3) - 0.5) * 0.42);
+      const s = 0.92 + seededRandom(seed * 17 + 7) * 0.52;
       dummy.scale.setScalar(s);
       dummy.updateMatrix();
       floretMesh.setMatrixAt(fIdx, dummy.matrix);
@@ -1073,7 +1156,9 @@ function createSignatureTree(barkBump, _mossBump, disposables) {
     for (let i = 0; i < airPetalSpecs.length; i++) {
       const ap = airPetalSpecs[i];
       const dx = amp * Math.sin(elapsed * 0.55 + ap.phase) * 0.026;
-      const dy = amp * Math.cos(elapsed * 0.48 + ap.phase * 1.2) * 0.022;
+      const drift = ((elapsed * 0.018 + ap.phase / (Math.PI * 2)) % 1 - 0.5) * 0.08;
+      const dy =
+        amp * (Math.cos(elapsed * 0.48 + ap.phase * 1.2) * 0.018 + drift);
       const dz = amp * Math.sin(elapsed * 0.42 + ap.phase * 0.7) * 0.02;
       dummy.position.set(ap.base[0] + dx, ap.base[1] + dy, ap.base[2] + dz);
       dummy.rotation.set(
@@ -1092,6 +1177,8 @@ function createSignatureTree(barkBump, _mossBump, disposables) {
   return {
     group,
     update(elapsed) {
+      group.rotation.z = Math.sin(elapsed * 0.38 + 0.6) * 0.012;
+      group.rotation.x = Math.cos(elapsed * 0.31 + 1.2) * 0.006;
       for (let i = 0; i < garlandPivots.length; i++) {
         const g = garlandPivots[i];
         g.mesh.rotation.z = Math.sin(elapsed * 0.9 + g.phase) * 0.028;
@@ -1100,6 +1187,7 @@ function createSignatureTree(barkBump, _mossBump, disposables) {
       updateAirPetals(elapsed, 1.0);
     },
     reset() {
+      group.rotation.set(0, 0, 0);
       for (let i = 0; i < garlandPivots.length; i++) {
         garlandPivots[i].mesh.rotation.set(0, 0, 0);
       }
@@ -1192,17 +1280,17 @@ function createSoilUnderside(rockAlbedo, earthBump, disposables) {
       t > 0.85
         ? 0.81 + 0.17 * smoothstep(0.85, 1.0, t)
         : t > 0.3
-          ? 0.46 + 0.35 * Math.pow((t - 0.3) / 0.55, 0.58)
-          : Math.pow(t / 0.3, 0.88) * 0.46;
+          ? 0.49 + 0.32 * Math.pow((t - 0.3) / 0.55, 0.62)
+          : 0.22 + 0.27 * Math.pow(t / 0.3, 0.82);
 
     const targetR = footprintRadius(angle) * 0.94 * baseTaper;
 
     // Warped 3D strata field + stepped sedimentary ledges without uniform rings
     const strataWarp = fbm3D(unitX * 1.9 + 1.3, t * 2.5, unitZ * 1.9 - 0.8, 3);
     const strataField =
-      Math.sin(t * Math.PI * 3.1 + strataWarp * 2.7) +
-      0.42 * Math.sin(t * Math.PI * 6.2 + strataWarp * 4.0);
-    const shelfStep = strataField * 0.052 * smoothstep(0.08, 0.92, t);
+      Math.sin(t * Math.PI * 3.1 + strataWarp * 3.2 + Math.sin(angle * 2.0) * 0.24) +
+      0.34 * Math.sin(t * Math.PI * 6.2 + strataWarp * 4.4 + Math.cos(angle * 3.0) * 0.18);
+    const shelfStep = strataField * 0.044 * smoothstep(0.08, 0.92, t);
     shelfValues[i] = strataField;
 
     // Eroded vertical cliff cracks & crevices
@@ -1270,13 +1358,11 @@ function createSoilUnderside(rockAlbedo, earthBump, disposables) {
 
     const sunSide = smoothstep(-0.55, 0.72, nx * 0.72 + nz * 0.5);
 
-    if (t > 0.62) {
-      tmpColor.copy(cWarmStone).lerp(cSandRock, smoothstep(0.62, 0.88, t) * (0.55 + 0.45 * sunSide));
-    } else if (t > 0.26) {
-      tmpColor.copy(cDeepEarth).lerp(cWarmStone, smoothstep(0.26, 0.62, t) * (0.65 + 0.35 * sunSide));
-    } else {
-      tmpColor.copy(cCreviceShadow).lerp(cDeepEarth, smoothstep(0.0, 0.26, t));
-    }
+    tmpColor
+      .copy(cCreviceShadow)
+      .lerp(cDeepEarth, smoothstep(0.0, 0.34, t))
+      .lerp(cWarmStone, smoothstep(0.26, 0.68, t) * (0.72 + 0.28 * sunSide))
+      .lerp(cSandRock, smoothstep(0.62, 0.91, t) * (0.55 + 0.45 * sunSide));
 
     // Creeping moss on upward-facing rocky shelves and damp upper crevices
     const ledgeMoss = smoothstep(0.18, 0.54, ny) * (1.0 - smoothstep(0.88, 0.97, t));
@@ -1307,8 +1393,8 @@ function createSoilUnderside(rockAlbedo, earthBump, disposables) {
     vertexColors: true,
     map: rockAlbedo,
     bumpMap: earthBump,
-    bumpScale: 0.036,
-    roughness: 0.95,
+    bumpScale: 0.046,
+    roughness: 0.97,
     metalness: 0.0,
     envMapIntensity: 0.36,
     flatShading: false,
@@ -1476,10 +1562,10 @@ function buildGrassBladeGeometry({ width = 0.01, height = 0.088, curveZ = 0.028,
     const vy = pos.getY(i);
     const t = Math.max(0, Math.min(1, vy / height));
 
-    const widthScale = Math.cos(t * Math.PI * 0.46);
+    const widthScale = Math.pow(Math.max(0, 1 - t), 0.72);
     const midribFold = Math.abs(vx) * 0.55 * (1.0 - t * 0.5);
     const x = vx * widthScale + Math.pow(t, 1.55) * width * twist;
-    const z = Math.pow(t, 1.78) * curveZ - midribFold;
+    const z = Math.pow(t, 1.78) * curveZ - midribFold + Math.sin(t * Math.PI) * width * 0.12;
     const y = vy * (1.0 - t * 0.06);
 
     pos.setXYZ(i, x, y, z);
@@ -1640,10 +1726,12 @@ function buildCurvedStemGeometry() {
 function buildRoundPetalGeometry({ tintTip = true } = {}) {
   const shape = new THREE.Shape();
   shape.moveTo(0, 0);
-  shape.bezierCurveTo(-0.017, 0.01, -0.021, 0.032, 0, 0.041);
-  shape.bezierCurveTo(0.021, 0.032, 0.017, 0.01, 0, 0);
+  shape.bezierCurveTo(-0.017, 0.01, -0.021, 0.031, -0.009, 0.039);
+  shape.bezierCurveTo(-0.005, 0.044, -0.001, 0.041, 0, 0.037);
+  shape.bezierCurveTo(0.001, 0.041, 0.005, 0.044, 0.009, 0.039);
+  shape.bezierCurveTo(0.021, 0.031, 0.017, 0.01, 0, 0);
 
-  const geo = new THREE.ShapeGeometry(shape, 7);
+  const geo = new THREE.ShapeGeometry(shape, 11);
   geo.rotateX(-Math.PI * 0.5);
   const pos = geo.attributes.position;
   const colors = new Float32Array(pos.count * 3);
@@ -1678,7 +1766,7 @@ function buildDaisyPetalGeometry() {
   shape.bezierCurveTo(-0.0085, 0.011, -0.0095, 0.035, 0, 0.044);
   shape.bezierCurveTo(0.0095, 0.035, 0.0085, 0.011, 0, 0);
 
-  const geo = new THREE.ShapeGeometry(shape, 6);
+  const geo = new THREE.ShapeGeometry(shape, 9);
   geo.rotateX(-Math.PI * 0.5);
   const pos = geo.attributes.position;
   const colors = new Float32Array(pos.count * 3);
@@ -1708,7 +1796,7 @@ function buildLavenderPetalGeometry() {
   shape.bezierCurveTo(-0.0095, 0.007, -0.01, 0.026, 0, 0.034);
   shape.bezierCurveTo(0.01, 0.026, 0.0095, 0.007, 0, 0);
 
-  const geo = new THREE.ShapeGeometry(shape, 4);
+  const geo = new THREE.ShapeGeometry(shape, 8);
   geo.rotateX(-Math.PI * 0.32);
   geo.computeVertexNormals();
   return geo;
@@ -2662,6 +2750,7 @@ function createBotanicalDetails(earthBump, windUniforms, disposables) {
     group,
     stoneSpecs,
     fernCenters,
+    flowerSpecs,
     update(elapsed) {
       updateFlowers(elapsed, 1.0);
     },
@@ -2831,6 +2920,12 @@ export function createMossIsland() {
       sx: 0.22 * fc.s,
       sz: 0.22 * fc.s,
     })),
+    ...floraData.flowerSpecs.map((flower) => ({
+      x: flower.x,
+      z: flower.z,
+      sx: 0.055,
+      sz: 0.055,
+    })),
   ];
   const contactShadows = createContactShadows(contactAoTex, contactSpecs, disposables);
 
@@ -2853,14 +2948,9 @@ export function createMossIsland() {
   avatarAnchor.position.set(0, sampleMossHeight(0, 0), 0);
   islandGroup.add(avatarAnchor);
 
-  // Roughly 1 rotation every 78 seconds
-  const ROTATION_SPEED = (Math.PI * 2) / 78;
-
   function update(elapsed) {
-    islandGroup.rotation.y = INITIAL_YAW + elapsed * ROTATION_SPEED;
-    islandGroup.position.y = Math.sin(elapsed * 0.72) * 0.042;
-    islandGroup.rotation.z = Math.sin(elapsed * 0.48) * 0.012;
-    islandGroup.rotation.x = Math.cos(elapsed * 0.42) * 0.008;
+    islandGroup.rotation.set(0, INITIAL_YAW, 0);
+    islandGroup.position.y = Math.sin(elapsed * 0.54) * 0.055;
 
     windUniforms.uWindTime.value = elapsed;
     windUniforms.uWindAmp.value = 1.0;
