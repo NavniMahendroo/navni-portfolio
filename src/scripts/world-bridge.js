@@ -1,10 +1,9 @@
 /**
  * Decoupled 3D World Bridge
  *
- * Contract between the DOM portfolio and the future Three.js subsystem (`src/world/`).
- * Milestone 1 keeps this as a lightweight capability guard & lifecycle boundary so
- * Milestones 2 & 3 can mount the Moss Island & Chibi Avatar without modifying
- * HTML structure, CSS layout, or core page scripts.
+ * Contract between the DOM portfolio and the isolated Three.js subsystem (`src/world/`).
+ * Dynamically loads `WorldEngine.js` only when WebGL is supported and retains the
+ * static botanical SVG fallback cleanly if WebGL or Three.js fails to initialize.
  */
 
 export function hasWebGLSupport() {
@@ -31,9 +30,13 @@ export async function initWorldBridge() {
     webglSupported: hasWebGLSupport(),
     reducedMotion: reducedMotionQuery.matches,
     engine: null,
+    destroy() {
+      this.engine?.dispose?.();
+      this.engine = null;
+      stage.classList.remove("is-world-ready");
+    },
   };
 
-  // Keep DOM listeners ready for Milestone 2+ without coupling Three.js to the core UI
   reducedMotionQuery.addEventListener("change", (event) => {
     state.reducedMotion = event.matches;
     state.engine?.setReducedMotion?.(state.reducedMotion);
@@ -43,12 +46,24 @@ export async function initWorldBridge() {
     return state;
   }
 
-  /*
-   * Milestone 2 Integration Hook:
-   * Dynamically import `../world/WorldEngine.js` here once built, mount its
-   * `<canvas data-world-canvas aria-hidden="true">` inside `stage`, and add
-   * `stage.classList.add("is-world-ready")` on first rendered frame.
-   */
+  try {
+    const { WorldEngine } = await import("../world/WorldEngine.js");
+
+    state.engine = new WorldEngine({
+      container: stage,
+      reducedMotion: state.reducedMotion,
+      onReady: () => {
+        stage.classList.add("is-world-ready");
+      },
+      onError: () => {
+        stage.classList.remove("is-world-ready");
+      },
+    });
+  } catch {
+    // Graceful fallback: keep static botanical SVG visible with zero layout shift
+    stage.classList.remove("is-world-ready");
+    state.engine = null;
+  }
 
   return state;
 }
