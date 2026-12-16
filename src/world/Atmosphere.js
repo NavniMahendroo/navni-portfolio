@@ -172,16 +172,37 @@ function createDriftingPetals(count) {
   mesh.frustumCulled = false;
 
   const dummy = new THREE.Object3D();
+  const behaviors = ["glide", "spiral", "hover"];
   const base = Array.from({ length: count }, (_, i) => {
     const seed = i + 371;
+    const zPos = 0.08 + (seededRandom(seed * 3 + 3) - 0.5) * 0.88; // -0.36 (far) to +0.52 (near)
+    const depthNorm = THREE.MathUtils.clamp((zPos + 0.36) / 0.88, 0, 1);
+    const behavior = behaviors[i % behaviors.length];
     return {
-      x: -0.72 + seededRandom(seed * 3 + 1) * 0.48,
-      y: 0.82 + seededRandom(seed * 3 + 2) * 0.48,
-      z: 0.16 + (seededRandom(seed * 3 + 3) - 0.5) * 0.62,
-      phase: seededRandom(seed + 11),
-      speed: 0.06 + seededRandom(seed + 19) * 0.03,
-      scale: 1.25 + seededRandom(seed + 29) * 0.8,
+      spawnX: -0.82 + seededRandom(seed * 3 + 1) * 0.62,
+      spawnY: 0.72 + seededRandom(seed * 3 + 2) * 0.58,
+      spawnZ: zPos,
+      depthNorm,
+      depthSpeed: 0.74 + depthNorm * 0.54,
+      behavior,
+      phase: seededRandom(seed + 11) * Math.PI * 2,
+      freqA: 0.34 + seededRandom(seed + 17) * 0.28,
+      freqB: 0.61 + seededRandom(seed + 23) * 0.35,
+      sinkRate:
+        behavior === "glide"
+          ? 0.022 + seededRandom(seed + 19) * 0.012
+          : behavior === "hover"
+          ? 0.016 + seededRandom(seed + 19) * 0.01
+          : 0.032 + seededRandom(seed + 19) * 0.016,
+      spiralRadius: 0.045 + seededRandom(seed + 31) * 0.065,
+      baseScale: (0.88 + depthNorm * 0.92) * (0.86 + seededRandom(seed + 29) * 0.34),
       color: [0xffe5e6, 0xf3cbd2, 0xfff2e8][Math.floor(seededRandom(seed + 37) * 3)],
+      x: 0,
+      y: 0,
+      z: 0,
+      age: 0,
+      lifespan: 14 + seededRandom(seed + 41) * 9,
+      spinPhase: seededRandom(seed + 43) * Math.PI * 2,
     };
   });
   const color = new THREE.Color();
@@ -191,23 +212,145 @@ function createDriftingPetals(count) {
   });
   if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
 
+  function sampleWind(t) {
+    // Slowly veering breeze azimuth + occasional gentle gusts with thermal lift
+    const angle =
+      0.22 +
+      Math.sin(t * 0.085) * 0.68 +
+      Math.cos(t * 0.047 + 1.15) * 0.34;
+    const baseSpeed =
+      0.068 +
+      Math.sin(t * 0.14 + 0.4) * 0.018 +
+      Math.cos(t * 0.092 + 2.1) * 0.012;
+    const gustWave =
+      0.5 + 0.5 * Math.sin(t * 0.21 + 0.3) * Math.cos(t * 0.13 + 0.85);
+    const gust = Math.pow(Math.max(0, gustWave), 2.4);
+    const speed = baseSpeed + gust * 0.062;
+    return {
+      wx: Math.cos(angle) * speed,
+      wz: Math.sin(angle) * speed * 0.55,
+      lift: gust * 0.038 + Math.sin(t * 0.19) * 0.008,
+      gust,
+    };
+  }
+
+  function initPetalState(petal, staggerFraction) {
+    const preTime = staggerFraction * petal.lifespan * 0.65;
+    const w = sampleWind(preTime * 0.6);
+    petal.x = petal.spawnX + w.wx * preTime * petal.depthSpeed;
+    petal.y =
+      petal.spawnY -
+      petal.sinkRate * preTime * (petal.behavior === "hover" ? 0.65 : 0.9);
+    petal.z = petal.spawnZ + w.wz * preTime * petal.depthSpeed;
+    petal.age = staggerFraction * petal.lifespan;
+  }
+
+  function resetAllPetals() {
+    for (let i = 0; i < base.length; i++) {
+      initPetalState(base[i], (i / base.length) * 0.85);
+    }
+  }
+
+  let lastElapsed = 0;
+  resetAllPetals();
+
+  function applyPetalMatrix(petal, i, t) {
+    // Smooth scale envelope on entry/exit prevents visible spawn or recycle pops
+    const fadeIn = THREE.MathUtils.smoothstep(petal.age, 0, 1.3);
+    const fadeOut = 1 - THREE.MathUtils.smoothstep(petal.age, petal.lifespan - 1.6, petal.lifespan);
+    const edgeX = 1 - THREE.MathUtils.smoothstep(Math.abs(petal.x - 0.12), 1.05, 1.48);
+    const edgeY = THREE.MathUtils.smoothstep(petal.y, -0.44, -0.22);
+    const envelope = Math.max(0, fadeIn * fadeOut * edgeX * edgeY);
+
+    dummy.position.set(petal.x, petal.y, petal.z);
+    dummy.rotation.set(
+      0.28 +
+        Math.sin(t * petal.freqB + petal.phase) * 0.42 +
+        Math.cos(t * 0.41 + petal.spinPhase) * 0.18,
+      petal.spinPhase +
+        t * (petal.behavior === "spiral" ? 0.48 : 0.22) +
+        Math.sin(t * 0.37 + petal.phase) * 0.55,
+      Math.sin(t * (petal.freqA + 0.38) + petal.phase * 1.3) * 0.72
+    );
+    dummy.scale.setScalar(petal.baseScale * envelope);
+    dummy.updateMatrix();
+    mesh.setMatrixAt(i, dummy.matrix);
+  }
+
   function update(elapsed) {
-    base.forEach((petal, i) => {
-      const fall = (petal.phase + elapsed * petal.speed) % 1;
-      dummy.position.set(
-        petal.x + fall * 1.08 + Math.sin(elapsed * 0.48 + petal.phase * 6.28) * 0.2,
-        petal.y - fall * 0.94 + Math.sin(elapsed * 0.62 + petal.phase * 7) * 0.055,
-        petal.z + Math.cos(elapsed * 0.38 + petal.phase * 6.28) * 0.16 + fall * 0.24
-      );
-      dummy.rotation.set(
-        0.3 + Math.sin(elapsed * 0.78 + petal.phase * 5) * 0.34,
-        petal.phase * Math.PI * 2 + elapsed * 0.2,
-        Math.sin(elapsed * 0.72 + petal.phase * 7) * 0.9
-      );
-      dummy.scale.setScalar(petal.scale);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(i, dummy.matrix);
-    });
+    if (elapsed === 0) {
+      lastElapsed = 0;
+      resetAllPetals();
+      for (let i = 0; i < base.length; i++) {
+        applyPetalMatrix(base[i], i, 0);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+      return;
+    }
+
+    const rawDt = elapsed - lastElapsed;
+    const dt = rawDt > 0 && rawDt < 0.25 ? rawDt : 0;
+    lastElapsed = elapsed;
+
+    const wind = sampleWind(elapsed);
+
+    for (let i = 0; i < base.length; i++) {
+      const petal = base[i];
+      if (dt > 0) {
+        petal.age += dt;
+        const p = petal.phase;
+        const flutterA = Math.sin(elapsed * petal.freqA + p);
+        const flutterB = Math.cos(elapsed * petal.freqB + p * 1.7);
+        const localGust =
+          wind.gust * (0.65 + 0.35 * Math.sin(elapsed * 0.5 + p));
+
+        let vx = wind.wx * petal.depthSpeed;
+        let vy = -petal.sinkRate + wind.lift * petal.depthSpeed;
+        let vz = wind.wz * petal.depthSpeed;
+
+        if (petal.behavior === "glide") {
+          // Sweeping horizontal curve across the island with soft vertical waves
+          vx += (0.022 + localGust * 0.036) * petal.depthSpeed + flutterA * 0.024;
+          vy += flutterB * 0.014 + wind.lift * 0.45;
+          vz += Math.sin(elapsed * 0.29 + p * 1.4) * 0.026;
+        } else if (petal.behavior === "spiral") {
+          // Gentle helical descent around the shifting wind stream
+          const omega = 0.72 + (i % 3) * 0.14;
+          const swirlAngle = elapsed * omega + p;
+          vx += Math.cos(swirlAngle) * petal.spiralRadius * omega * 0.85;
+          vz += Math.sin(swirlAngle) * petal.spiralRadius * omega * 0.85;
+          vy += Math.sin(swirlAngle * 0.5 + p) * 0.012;
+        } else {
+          // Hovering drift: pauses briefly or catches subtle upward thermal eddies
+          const hoverPulse = Math.max(0, Math.sin(elapsed * 0.46 + p));
+          vx += flutterA * 0.028 + localGust * 0.025;
+          vy =
+            -petal.sinkRate * (1 - hoverPulse * 0.92) +
+            hoverPulse * 0.018 +
+            wind.lift * 0.85 +
+            flutterB * 0.009;
+          vz += flutterB * 0.02;
+        }
+
+        petal.x += vx * dt;
+        petal.y += vy * dt;
+        petal.z += vz * dt;
+
+        if (
+          petal.age >= petal.lifespan ||
+          petal.y < -0.48 ||
+          petal.x > 1.55 ||
+          petal.x < -1.45
+        ) {
+          petal.age = 0;
+          petal.x = petal.spawnX + Math.sin(elapsed * 0.31 + p) * 0.12;
+          petal.y = petal.spawnY + Math.cos(elapsed * 0.23 + p) * 0.08;
+          petal.z = petal.spawnZ + Math.sin(elapsed * 0.19 + p) * 0.1;
+        }
+      }
+
+      applyPetalMatrix(petal, i, elapsed);
+    }
     mesh.instanceMatrix.needsUpdate = true;
   }
 

@@ -1129,12 +1129,12 @@ function createSignatureTree(barkBump, _mossBump, disposables) {
 
   // 6 tiny suspended airborne sakura petals drifting softly beside the crown
   const airPetalSpecs = [
-    { base: [-0.29, 0.46, 0.02], c: 0xf7ccd0, phase: 0.2 },
-    { base: [-0.31, 0.36, -0.04], c: 0xde9497, phase: 1.7 },
-    { base: [0.16, 0.52, 0.08], c: 0xfff5e6, phase: 2.9 },
-    { base: [0.33, 0.39, 0.09], c: 0xf7ccd0, phase: 4.1 },
-    { base: [0.11, 0.36, 0.16], c: 0xf1cbb5, phase: 5.0 },
-    { base: [-0.21, 0.26, 0.11], c: 0xde9497, phase: 3.4 },
+    { base: [-0.29, 0.46, 0.02], c: 0xf7ccd0, phase: 0.2, mode: "glide", size: 0.94 },
+    { base: [-0.31, 0.36, -0.08], c: 0xde9497, phase: 1.7, mode: "spiral", size: 0.84 },
+    { base: [0.16, 0.52, 0.12], c: 0xfff5e6, phase: 2.9, mode: "hover", size: 1.12 },
+    { base: [0.33, 0.39, 0.09], c: 0xf7ccd0, phase: 4.1, mode: "glide", size: 1.05 },
+    { base: [0.11, 0.36, 0.22], c: 0xf1cbb5, phase: 5.0, mode: "spiral", size: 1.18 },
+    { base: [-0.21, 0.26, -0.02], c: 0xde9497, phase: 3.4, mode: "hover", size: 0.88 },
   ];
   const airPetalGeo = buildRoundPetalGeometry({ tintTip: false });
   airPetalGeo.scale(0.55, 0.55, 0.55);
@@ -1153,20 +1153,46 @@ function createSignatureTree(barkBump, _mossBump, disposables) {
   disposables.push(airPetalGeo, airPetalMat);
 
   function updateAirPetals(elapsed, amp) {
+    // Shared slowly veering breeze + gentle gust lift synchronized with organic motion
+    const windAngle =
+      0.22 + Math.sin(elapsed * 0.085) * 0.68 + Math.cos(elapsed * 0.047 + 1.15) * 0.34;
+    const gustWave =
+      0.5 + 0.5 * Math.sin(elapsed * 0.21 + 0.3) * Math.cos(elapsed * 0.13 + 0.85);
+    const gust = Math.pow(Math.max(0, gustWave), 2.4);
+    const windX = Math.cos(windAngle) * (0.026 + gust * 0.032);
+    const windZ = Math.sin(windAngle) * (0.016 + gust * 0.02);
+
     for (let i = 0; i < airPetalSpecs.length; i++) {
       const ap = airPetalSpecs[i];
-      const dx = amp * Math.sin(elapsed * 0.55 + ap.phase) * 0.026;
-      const drift = ((elapsed * 0.018 + ap.phase / (Math.PI * 2)) % 1 - 0.5) * 0.08;
-      const dy =
-        amp * (Math.cos(elapsed * 0.48 + ap.phase * 1.2) * 0.018 + drift);
-      const dz = amp * Math.sin(elapsed * 0.42 + ap.phase * 0.7) * 0.02;
+      const depthMul = 0.78 + ((ap.base[2] + 0.1) / 0.34) * 0.42;
+      const p = ap.phase;
+
+      let dx = amp * (windX * depthMul + Math.sin(elapsed * 0.42 + p) * 0.036);
+      let dy = amp * (Math.cos(elapsed * 0.36 + p * 1.2) * 0.028 + gust * 0.022);
+      let dz = amp * (windZ * depthMul + Math.cos(elapsed * 0.33 + p * 0.7) * 0.026);
+
+      if (ap.mode === "glide") {
+        dx += amp * Math.sin(elapsed * 0.24 + p * 0.8) * 0.045 * depthMul;
+        dy += amp * Math.sin(elapsed * 0.54 + p) * 0.012;
+      } else if (ap.mode === "spiral") {
+        const theta = elapsed * 0.68 + p;
+        dx += amp * Math.cos(theta) * 0.024 * depthMul;
+        dz += amp * Math.sin(theta) * 0.024 * depthMul;
+        dy += amp * Math.sin(elapsed * 0.28 + p) * 0.024;
+      } else {
+        // Hovering eddies near the crown
+        const pause = 0.5 + 0.5 * Math.sin(elapsed * 0.44 + p);
+        dy += amp * (pause * 0.026 + Math.sin(elapsed * 0.75 + p) * 0.008);
+        dx += amp * Math.cos(elapsed * 0.31 + p) * 0.022;
+      }
+
       dummy.position.set(ap.base[0] + dx, ap.base[1] + dy, ap.base[2] + dz);
       dummy.rotation.set(
-        0.35 + amp * Math.sin(elapsed * 0.8 + ap.phase) * 0.3,
-        ap.phase + amp * elapsed * 0.28,
-        0.2 + amp * Math.cos(elapsed * 0.7 + ap.phase) * 0.25
+        0.35 + amp * (Math.sin(elapsed * 0.76 + p) * 0.42 + Math.cos(elapsed * 0.39 + p) * 0.18),
+        p + amp * (elapsed * (ap.mode === "spiral" ? 0.44 : 0.24) + Math.sin(elapsed * 0.35 + p) * 0.5),
+        0.2 + amp * Math.cos(elapsed * 0.68 + p * 1.3) * 0.48
       );
-      dummy.scale.setScalar(1);
+      dummy.scale.setScalar(ap.size);
       dummy.updateMatrix();
       airPetalMesh.setMatrixAt(i, dummy.matrix);
     }
