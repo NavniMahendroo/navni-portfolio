@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Drift Case Study — AI-driven deadline accountability suite countering the Planning Fallacy with multimodal justifications, sub-500ms risk scoring, EDF recovery blocks, and WAL SQLite fallback.">
+  <meta name="theme-color" content="#F2EBDD">
+  <title>Drift Case Study — NAVNI</title>
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="style" href="../src/styles/reset.css">
+  <link rel="preload" as="style" href="../src/styles/tokens.css">
+  <link rel="preload" as="style" href="../src/styles/typography.css">
+  <link rel="preload" as="style" href="../src/styles/layout.css">
+  <link rel="preload" as="style" href="../src/styles/components.css">
+  <link rel="preload" as="style" href="../src/styles/sections.css">
+  <link rel="stylesheet" href="../src/styles/main.css">
+  <link rel="stylesheet" href="../src/styles/case-study.css">
+
+  <script type="module" src="../src/scripts/main.js"></script>
+  <script type="module" src="../src/scripts/case-study.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" data-reading-progress></div>
+  </div>
+
+  <header class="site-header" data-site-header>
+    <div class="container site-header__inner">
+      <a class="brand-mark" href="../index.html#hero" aria-label="Navni Mahendroo — Home">
+        <svg class="brand-mark__emblem" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5"/>
+          <path d="M7.5 14.5c2-3.5 4-4.5 4.5-4.5s2.5 1 4.5 4.5c-1.5 2-3 2.75-4.5 2.75s-3-.75-4.5-2.75Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M12 10c0-3 1.8-5 4-5.5-.4 2.5-1.6 4.5-4 5.5Z" fill="currentColor"/>
+        </svg>
+        <span>NAVNI</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="../index.html#about" data-nav-link>About</a></li>
+          <li><a class="site-nav__link" href="../index.html#projects" data-nav-link aria-current="true">Projects</a></li>
+          <li><a class="site-nav__link" href="../index.html#skills" data-nav-link>Engineering</a></li>
+          <li><a class="site-nav__link" href="../index.html#design" data-nav-link>Design</a></li>
+          <li><a class="site-nav__link" href="../index.html#research" data-nav-link>Research</a></li>
+          <li><a class="site-nav__link" href="../index.html#contact" data-nav-link>Contact</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu" data-nav-toggle>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" hidden data-mobile-drawer>
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-drawer__list">
+        <li><a class="mobile-drawer__link" href="../index.html#about" data-drawer-link><span>About</span><span class="mobile-drawer__index">01</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#projects" data-drawer-link><span>Selected Projects (05)</span><span class="mobile-drawer__index">02</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#skills" data-drawer-link><span>Engineering</span><span class="mobile-drawer__index">03</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#design" data-drawer-link><span>Design Thinking</span><span class="mobile-drawer__index">04</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#research" data-drawer-link><span>Research</span><span class="mobile-drawer__index">05</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#contact" data-drawer-link><span>Contact</span><span class="mobile-drawer__index">06</span></a></li>
+      </ul>
+    </nav>
+    <p class="mono-label">Navni Mahendroo · A Little Digital Universe</p>
+  </div>
+
+  <main id="main-content" data-page-main>
+    <section class="cs-hero" aria-labelledby="cs-title">
+      <div class="container">
+        <div class="cs-breadcrumb">
+          <a class="link-underline" href="../index.html#projects">← Selected Work</a>
+          <span class="mono-label">Case Study 02 of 05</span>
+        </div>
+
+        <div class="cs-hero__kicker">
+          <span class="section-header__rule" aria-hidden="true"></span>
+          <span class="mono-label">Behavioral Productivity · Full-Stack Suite</span>
+        </div>
+
+        <h1 id="cs-title" class="heading-hero cs-hero__title">
+          Drift
+        </h1>
+
+        <p class="prose-lead cs-hero__lead">
+          An AI-driven deadline accountability and behavioral analytics suite countering the Planning Fallacy
+          with intentional extension friction, sub-500ms drift scoring, and automated recovery scheduling.
+        </p>
+
+        <div class="cs-hero__actions">
+          <a class="btn-editorial" href="https://github.com/NavniMahendroo/Vibe2Ship" target="_blank" rel="noopener noreferrer">
+            <span>View Repository ↗</span>
+          </a>
+          <a class="btn-editorial btn-editorial--ghost" href="#architecture">
+            <span>Inspect Architecture ↓</span>
+          </a>
+        </div>
+
+        <dl class="cs-meta-ledger">
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Role &amp; Ownership</dt>
+            <dd class="mono-value">End-to-End Product Spec, Risk &amp; EDF Engines, Full-Stack Implementation</dd>
+          </div>
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Architecture</dt>
+            <dd class="mono-value">5-Tier Full-Stack · 15+ REST Endpoints · WebSockets</dd>
+          </div>
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Primary Stack</dt>
+            <dd class="mono-value">FastAPI · React 18 · TypeScript · Gemini 1.5 Flash · PostgreSQL / SQLite · Docker</dd>
+          </div>
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Status</dt>
+            <dd class="mono-value">Full-Stack Suite (2025–2026)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="container cs-body">
+      <div class="cs-shell">
+        <aside class="cs-rail" aria-label="Case study sections">
+          <span class="mono-label cs-rail__label">Contents</span>
+          <nav class="cs-toc">
+            <a class="cs-toc__link" href="#overview" data-toc-link><span class="cs-toc__num">A</span>Overview &amp; Problem</a>
+            <a class="cs-toc__link" href="#contributions" data-toc-link><span class="cs-toc__num">B</span>Role &amp; Contributions</a>
+            <a class="cs-toc__link" href="#architecture" data-toc-link><span class="cs-toc__num">C</span>System Architecture</a>
+            <a class="cs-toc__link" href="#decisions" data-toc-link><span class="cs-toc__num">D</span>Engineering Decisions</a>
+            <a class="cs-toc__link" href="#challenges" data-toc-link><span class="cs-toc__num">E</span>Challenges &amp; Solutions</a>
+            <a class="cs-toc__link" href="#showcase" data-toc-link><span class="cs-toc__num">F</span>Visual Showcase</a>
+            <a class="cs-toc__link" href="#outcomes" data-toc-link><span class="cs-toc__num">G</span>Outcomes &amp; Links</a>
+          </nav>
+          <div class="cs-rail__repo">
+            <span class="mono-label">Verified Source</span>
+            <a class="link-underline" href="https://github.com/NavniMahendroo/Vibe2Ship" target="_blank" rel="noopener noreferrer">NavniMahendroo/Vibe2Ship ↗</a>
+          </div>
+        </aside>
+
+        <article class="cs-article" data-case-article>
+          <!-- A / OVERVIEW -->
+          <section id="overview" class="cs-section" aria-labelledby="sec-overview">
+            <div class="cs-section__head">
+              <span class="mono-label">Section A · Behavioral Thesis</span>
+              <h2 id="sec-overview" class="heading-section">Ending Silent Deadline Slippage</h2>
+            </div>
+
+            <div class="cs-prose-grid">
+              <div>
+                <h3 class="heading-sub" style="margin-bottom: var(--space-3);">What Drift Solves</h3>
+                <p class="prose">
+                  Conventional task managers make postponing a deadline a zero-friction drag or date edit. Because
+                  nothing forces reflection or reschedules lost work, teams and individuals succumb repeatedly
+                  to the Planning Fallacy—quietly cascading overdue tasks until crunch hits.
+                </p>
+              </div>
+              <div>
+                <h3 class="heading-sub" style="margin-bottom: var(--space-3);">Why Deliberate Friction Works</h3>
+                <p class="prose">
+                  Drift inserts accountability specifically at extension time—not during task creation—requiring
+                  a mandatory voice or text justification before shifting any deadline, scoring real-time slippage
+                  risk, classifying root causes asynchronously, and booking structured 2-hour catch-up blocks.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- B / CONTRIBUTIONS -->
+          <section id="contributions" class="cs-section" aria-labelledby="sec-contributions">
+            <div class="cs-section__head">
+              <span class="mono-label">Section B · Role &amp; Ownership</span>
+              <h2 id="sec-contributions" class="heading-section">5-Tier Product &amp; Backend Engineering</h2>
+            </div>
+
+            <p class="prose">
+              Owned the product specification and full-stack implementation across React, FastAPI, risk scoring,
+              scheduling algorithms, and persistence reliability:
+            </p>
+
+            <ul class="cs-list">
+              <li>Architected the 5-tier application stack across React 18 / TypeScript, FastAPI, WebSockets, AI coaching, and dual-database persistence spanning 15+ REST API endpoints.</li>
+              <li>Defined and implemented mandatory multimodal (voice/text) extension justification flows capturing and persisting 100% of schedule delay explanations.</li>
+              <li>Engineered the deterministic Risk Engine computing a 0–100% “Drift Probability Score” in under 500ms across a 4-variable weighted heuristic model.</li>
+              <li>Built asynchronous Google Gemini 1.5 Flash cognitive coaching (`202 Accepted` + client polling) alongside a 3-trigger Proactive Intervention specification.</li>
+              <li>Implemented the Greedy Earliest-Deadline-First (EDF) recovery scheduler allocating non-overlapping 2-hour rescue blocks in a 9 AM – 6 PM workday, plus PostgreSQL → SQLite WAL failover.</li>
+            </ul>
+          </section>
+
+          <!-- C / INTERACTIVE ARCHITECTURE -->
+          <section id="architecture" class="cs-section" aria-labelledby="sec-architecture">
+            <div class="cs-section__head">
+              <span class="mono-label">Section C · Five-Tier Pipeline</span>
+              <h2 id="sec-architecture" class="heading-section">Real-Time Risk, Async AI &amp; Recovery Topology</h2>
+            </div>
+
+            <p class="prose">
+              Select or arrow-navigate each architectural component to inspect its runtime latency target,
+              inputs, and resilience boundaries.
+            </p>
+
+            <div class="arch-explorer" data-arch-explorer>
+              <div class="arch-explorer__header">
+                <span class="mono-label">Interactive System Diagram · Drift</span>
+                <span class="mono-label">Use Click or ← → Arrow Keys</span>
+              </div>
+
+              <div class="arch-diagram" role="tablist" aria-label="Drift architecture components">
+                <div class="arch-tier">
+                  <span class="arch-tier__label">01 · Interface &amp; Real-Time Sync</span>
+                  <div class="arch-tier__nodes">
+                    <button type="button" class="arch-node" role="tab" id="dr-tab-ui" aria-controls="dr-panel-ui" aria-selected="true">
+                      <span class="arch-node__role">Client · React 18 + TS</span>
+                      <span class="arch-node__title">Justification &amp; Polling UI</span>
+                      <span class="arch-node__io">Voice/text gate, 202 polling &amp; WebSocket updates</span>
+                    </button>
+                    <button type="button" class="arch-node" role="tab" id="dr-tab-api" aria-controls="dr-panel-api" aria-selected="false">
+                      <span class="arch-node__role">API · FastAPI (15+ Routes)</span>
+                      <span class="arch-node__title">Task &amp; Intervention Hub</span>
+                      <span class="arch-node__io">3 ranked triggers + non-blocking dispatch</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="arch-flow-arrow" aria-hidden="true">Fast Deterministic Path (&lt;500ms) vs. Async AI Path (202)</div>
+
+                <div class="arch-tier">
+                  <span class="arch-tier__label">02 · Decision Engines &amp; Persistence</span>
+                  <div class="arch-tier__nodes">
+                    <button type="button" class="arch-node" role="tab" id="dr-tab-risk" aria-controls="dr-panel-risk" aria-selected="false">
+                      <span class="arch-node__role">Heuristic · 4-Variable</span>
+                      <span class="arch-node__title">Drift Risk Engine</span>
+                      <span class="arch-node__io">0–100% score under 500ms on task creation</span>
+                    </button>
+                    <button type="button" class="arch-node" role="tab" id="dr-tab-edf" aria-controls="dr-panel-edf" aria-selected="false">
+                      <span class="arch-node__role">Scheduler · Greedy EDF</span>
+                      <span class="arch-node__title">Recovery Block Allocator</span>
+                      <span class="arch-node__io">Non-overlapping 2h catch-up blocks (9 AM–6 PM)</span>
+                    </button>
+                    <button type="button" class="arch-node" role="tab" id="dr-tab-ai" aria-controls="dr-panel-ai" aria-selected="false">
+                      <span class="arch-node__role">Coaching · Gemini 1.5 Flash</span>
+                      <span class="arch-node__title">Multimodal Root-Cause AI</span>
+                      <span class="arch-node__io">Async voice/text classification &amp; reflections</span>
+                    </button>
+                    <button type="button" class="arch-node" role="tab" id="dr-tab-db" aria-controls="dr-panel-db" aria-selected="false">
+                      <span class="arch-node__role">Storage · Postgres / SQLite WAL</span>
+                      <span class="arch-node__title">Dual-DB Auto-Fallback</span>
+                      <span class="arch-node__io">Zero lock contention across concurrent requests</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="arch-inspector">
+                <div class="arch-panel" role="tabpanel" id="dr-panel-ui" aria-labelledby="dr-tab-ui">
+                  <div>
+                    <span class="mono-label">Selected Component · Client Layer</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">React 18 + TypeScript + WebSockets</h3>
+                    <p class="prose">
+                      Enforces voice or text justification prior to submitting any deadline shift while keeping
+                      regular task capture instant. Polls async <code>202 Accepted</code> coaching endpoints and
+                      subscribes to live alert streams without UI lockups.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Inputs</span>
+                      <span class="mono-value">Task payloads, voice/text delay rationale</span>
+                    </div>
+                    <div class="arch-panel__row">
+                      <span class="mono-label">UX Rule</span>
+                      <span class="mono-value">Friction reserved strictly for extensions; task creation stays fast</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-panel" role="tabpanel" id="dr-panel-api" aria-labelledby="dr-tab-api">
+                  <div>
+                    <span class="mono-label">Selected Component · Orchestration Tier</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">FastAPI &amp; Proactive Interventions</h3>
+                    <p class="prose">
+                      Exposes 15+ REST endpoints and ranks three explicit intervention triggers—checklist
+                      stagnation, high-risk tasks, and repeated extensions—by urgency and actionability to
+                      eliminate notification fatigue.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Alert Hygiene</span>
+                      <span class="mono-value">Ranked 3-trigger model prevents noisy alert spam</span>
+                    </div>
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Deployment</span>
+                      <span class="mono-value">Containerized via Docker</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-panel" role="tabpanel" id="dr-panel-risk" aria-labelledby="dr-tab-risk">
+                  <div>
+                    <span class="mono-label">Selected Component · Risk Scoring</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">Sub-500ms Heuristic Risk Engine</h3>
+                    <p class="prose">
+                      Computes a deterministic 0–100% “Drift Probability Score” from four interpretable signals:
+                      category completion history, personal extension rate, keyword risk patterns, and deadline
+                      tightness/global delay indicators.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Latency Target</span>
+                      <span class="mono-value">&lt; 500ms synchronous response</span>
+                    </div>
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Explainability</span>
+                      <span class="mono-value">Weighted heuristic formula chosen over opaque heavy ML</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-panel" role="tabpanel" id="dr-panel-edf" aria-labelledby="dr-tab-edf">
+                  <div>
+                    <span class="mono-label">Selected Component · Recovery Scheduling</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">Greedy Earliest-Deadline-First (EDF)</h3>
+                    <p class="prose">
+                      Penalizes schedule slippage constructively by booking proportional, non-overlapping
+                      2-hour catch-up “rescue blocks” chronologically inside a standard 9 AM – 6 PM daily
+                      schedule window.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Schedule Window</span>
+                      <span class="mono-value">9-hour daily grid (09:00–18:00), 2-hour block quanta</span>
+                    </div>
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Guarantee</span>
+                      <span class="mono-value">Deterministic placement; predictable user calendar outcomes</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-panel" role="tabpanel" id="dr-panel-ai" aria-labelledby="dr-tab-ai">
+                  <div>
+                    <span class="mono-label">Selected Component · Cognitive Coaching</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">Gemini 1.5 Flash (Async 202)</h3>
+                    <p class="prose">
+                      Evaluates multimodal voice/text justifications asynchronously behind a <code>202 Accepted</code>
+                      job boundary, classifying delay root causes and returning behavioral reflections once ready.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Pattern</span>
+                      <span class="mono-value">Async HTTP 202 + client polling decouples UX from LLM speed</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-panel" role="tabpanel" id="dr-panel-db" aria-labelledby="dr-tab-db">
+                  <div>
+                    <span class="mono-label">Selected Component · High-Availability Data</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">PostgreSQL + SQLite (WAL) Auto-Fallback</h3>
+                    <p class="prose">
+                      Defaults to PostgreSQL in production environments and fails over automatically to SQLite
+                      tuned with Write-Ahead Logging (WAL) pragmas so concurrent REST reads and writes avoid lock
+                      contention.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Concurrency Fix</span>
+                      <span class="mono-value">WAL pragma tuning across 15+ REST API endpoints</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- D / DECISIONS -->
+          <section id="decisions" class="cs-section" aria-labelledby="sec-decisions">
+            <div class="cs-section__head">
+              <span class="mono-label">Section D · Key Trade-Offs</span>
+              <h2 id="sec-decisions" class="heading-section">Product &amp; Algorithmic Choices</h2>
+            </div>
+
+            <div class="cs-decisions">
+              <div class="cs-decision">
+                <div class="cs-decision__aside">
+                  <span class="mono-label">Decision 01</span>
+                  <h3 class="heading-sub">4-Variable Heuristic Over Heavy ML</h3>
+                </div>
+                <div>
+                  <p class="prose">
+                    Chose a weighted 4-variable deterministic heuristic returning 0–100% risk scores under 500ms
+                    rather than training a heavier ML classifier on sparse per-user histories.
+                  </p>
+                  <p class="cs-decision__tradeoff">
+                    <strong>Trade-off:</strong> Trades adaptive non-linear modeling for instant, transparent risk
+                    explanations during task creation.
+                  </p>
+                </div>
+              </div>
+
+              <div class="cs-decision">
+                <div class="cs-decision__aside">
+                  <span class="mono-label">Decision 02</span>
+                  <h3 class="heading-sub">Async 202 Coaching Flow</h3>
+                </div>
+                <div>
+                  <p class="prose">
+                    Submitting a deadline extension returns immediately while Gemini 1.5 Flash runs root-cause
+                    classification in the background via a <code>202 Accepted</code> + polling flow.
+                  </p>
+                </div>
+              </div>
+
+              <div class="cs-decision">
+                <div class="cs-decision__aside">
+                  <span class="mono-label">Decision 03</span>
+                  <h3 class="heading-sub">Deterministic EDF Rescue Blocks</h3>
+                </div>
+                <div>
+                  <p class="prose">
+                    Auto-booking fixed 2-hour recovery slots via Greedy Earliest-Deadline-First sacrifices
+                    constraint-solver flexibility so calendar mutations stay completely predictable and easy for
+                    users to inspect.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- E / CHALLENGES -->
+          <section id="challenges" class="cs-section" aria-labelledby="sec-challenges">
+            <div class="cs-section__head">
+              <span class="mono-label">Section E · Engineering Resilience</span>
+              <h2 id="sec-challenges" class="heading-section">Challenges &amp; Solutions</h2>
+            </div>
+
+            <div class="cs-challenges">
+              <article class="cs-challenge">
+                <span class="mono-label">Challenge 01 · SQLite Concurrency</span>
+                <h3 class="heading-sub">Preventing Lock Contention Under Failover</h3>
+                <p class="prose">
+                  When running under the local SQLite fallback path alongside concurrent FastAPI requests and
+                  background coaching writes, default rollback journal modes risk write-lock contention.
+                  Tuning SQLite pragmas for Write-Ahead Logging (WAL) allowed concurrent reads and writes across
+                  all 15+ endpoints cleanly.
+                </p>
+              </article>
+
+              <article class="cs-challenge">
+                <span class="mono-label">Challenge 02 · Behavioral Friction Balance</span>
+                <h3 class="heading-sub">Accountability Without User Abandonment</h3>
+                <p class="prose">
+                  Putting heavy reflection modals during initial task creation causes drop-off. Restricting
+                  mandatory multimodal rationale purely to deadline extensions—and gating interventions to 3
+                  strictly ranked triggers—keeps normal entry light while curbing silent slippage.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- F / VISUAL SHOWCASE -->
+          <section id="showcase" class="cs-section" aria-labelledby="sec-showcase">
+            <div class="cs-section__head">
+              <span class="mono-label">Section F · Visual Artifacts</span>
+              <h2 id="sec-showcase" class="heading-section">EDF Timeline &amp; Interface Slots</h2>
+            </div>
+
+            <div class="cs-figures">
+              <figure class="specimen-frame">
+                <div class="cs-figure__canvas">
+                  <svg class="cs-figure__svg" viewBox="0 0 320 190" fill="none" aria-label="Schematic of Greedy Earliest-Deadline-First 2-hour rescue blocks in a 9 AM to 6 PM daily grid">
+                    <rect x="24" y="28" width="272" height="128" rx="4" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+                    <line x1="24" y1="68" x2="296" y2="68" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.28"/>
+                    <line x1="24" y1="112" x2="296" y2="112" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.28"/>
+                    <rect x="38" y="38" width="76" height="20" rx="3" fill="#A5A486" fill-opacity="0.55" stroke="currentColor" stroke-width="1"/>
+                    <rect x="134" y="79" width="84" height="22" rx="3" stroke="#737A50" stroke-width="1.3" stroke-dasharray="4 2"/>
+                    <rect x="78" y="122" width="96" height="22" rx="3" fill="#D9CFBA" stroke="currentColor" stroke-width="1"/>
+                    <text x="44" y="51" fill="currentColor" font-family="DM Mono, monospace" font-size="8.5">EXISTING</text>
+                    <text x="142" y="93" fill="#454A30" font-family="DM Mono, monospace" font-size="8.5">RESCUE · 2H</text>
+                    <text x="86" y="136" fill="currentColor" font-family="DM Mono, monospace" font-size="8.5">EDF NEXT · 2H</text>
+                    <text x="26" y="172" fill="#737A50" font-family="DM Mono, monospace" font-size="8.5">09:00 ──── DAILY WORK WINDOW ──── 18:00</text>
+                  </svg>
+                </div>
+                <figcaption class="specimen-frame__meta">
+                  <span class="mono-label">Schematic Fig. 01</span>
+                  <span class="mono-value">Greedy EDF Non-Overlapping Rescue Blocks</span>
+                </figcaption>
+              </figure>
+
+              <figure class="specimen-frame">
+                <div class="cs-figure__canvas cs-figure__canvas--placeholder">
+                  <div>
+                    <span class="mono-label">Screenshot Placeholder</span>
+                    <p class="about__portrait-note" style="margin-top: var(--space-2);">
+                      Reserved for verified Drift UI capture<br><code>assets/images/drift-workspace.png</code>
+                    </p>
+                  </div>
+                </div>
+                <figcaption class="specimen-frame__meta">
+                  <span class="mono-label">Visual Slot 02</span>
+                  <span class="mono-value">Drift Risk Score &amp; Coaching Feed</span>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <!-- G / OUTCOMES -->
+          <section id="outcomes" class="cs-section" aria-labelledby="sec-outcomes">
+            <div class="cs-section__head">
+              <span class="mono-label">Section G · Technical Summary</span>
+              <h2 id="sec-outcomes" class="heading-section">Architecture Capabilities &amp; Stack</h2>
+            </div>
+
+            <div class="cs-callout">
+              <span class="mono-label">Verified Architecture Highlights</span>
+              <ul class="cs-list">
+                <li>100% multimodal (voice/text) delay rationale persistence enforced at extension time.</li>
+                <li>Sub-500ms real-time heuristic Drift Risk Engine paired with async Gemini 1.5 Flash coaching.</li>
+                <li>High-availability PostgreSQL-to-SQLite (WAL) failover across 15+ REST API endpoints.</li>
+              </ul>
+            </div>
+
+            <ul class="tag-list" aria-label="Drift verified technology stack">
+              <li class="tag">FastAPI</li>
+              <li class="tag">React 18</li>
+              <li class="tag">TypeScript</li>
+              <li class="tag">WebSockets</li>
+              <li class="tag">Gemini 1.5 Flash</li>
+              <li class="tag">scikit-learn</li>
+              <li class="tag">PostgreSQL / SQLite (WAL)</li>
+              <li class="tag">Docker</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </div>
+
+    <nav class="cs-pagination" aria-label="Case study pagination">
+      <div class="container cs-pagination__grid">
+        <a class="cs-page-card" href="./walletgo.html">
+          <span class="mono-label">← Previous Case Study</span>
+          <span class="heading-sub">01 · WalletGo</span>
+        </a>
+        <a class="cs-page-card cs-page-card--next" href="./portfolio.html">
+          <span class="mono-label">Next Case Study →</span>
+          <span class="heading-sub">03 · Portfolio</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="mono-label">© <span data-current-year>2026</span> Navni Mahendroo · Delhi, India</p>
+      <p class="mono-label"><a class="link-underline" href="../index.html#projects">Back to Selected Work</a></p>
+    </div>
+  </footer>
+</body>
+</html>

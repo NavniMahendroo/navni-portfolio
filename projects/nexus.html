@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nexus Case Study — Humanitarian logistics platform combining time-decay urgency scoring, 20 km PostGIS spatial semantic deduplication, and Greedy/Hungarian volunteer matching.">
+  <meta name="theme-color" content="#F2EBDD">
+  <title>Nexus Case Study — NAVNI</title>
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="style" href="../src/styles/reset.css">
+  <link rel="preload" as="style" href="../src/styles/tokens.css">
+  <link rel="preload" as="style" href="../src/styles/typography.css">
+  <link rel="preload" as="style" href="../src/styles/layout.css">
+  <link rel="preload" as="style" href="../src/styles/components.css">
+  <link rel="preload" as="style" href="../src/styles/sections.css">
+  <link rel="stylesheet" href="../src/styles/main.css">
+  <link rel="stylesheet" href="../src/styles/case-study.css">
+
+  <script type="module" src="../src/scripts/main.js"></script>
+  <script type="module" src="../src/scripts/case-study.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" data-reading-progress></div>
+  </div>
+
+  <header class="site-header" data-site-header>
+    <div class="container site-header__inner">
+      <a class="brand-mark" href="../index.html#hero" aria-label="Navni Mahendroo — Home">
+        <svg class="brand-mark__emblem" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5"/>
+          <path d="M7.5 14.5c2-3.5 4-4.5 4.5-4.5s2.5 1 4.5 4.5c-1.5 2-3 2.75-4.5 2.75s-3-.75-4.5-2.75Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M12 10c0-3 1.8-5 4-5.5-.4 2.5-1.6 4.5-4 5.5Z" fill="currentColor"/>
+        </svg>
+        <span>NAVNI</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="../index.html#about" data-nav-link>About</a></li>
+          <li><a class="site-nav__link" href="../index.html#projects" data-nav-link aria-current="true">Projects</a></li>
+          <li><a class="site-nav__link" href="../index.html#skills" data-nav-link>Engineering</a></li>
+          <li><a class="site-nav__link" href="../index.html#design" data-nav-link>Design</a></li>
+          <li><a class="site-nav__link" href="../index.html#research" data-nav-link>Research</a></li>
+          <li><a class="site-nav__link" href="../index.html#contact" data-nav-link>Contact</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu" data-nav-toggle>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" hidden data-mobile-drawer>
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-drawer__list">
+        <li><a class="mobile-drawer__link" href="../index.html#about" data-drawer-link><span>About</span><span class="mobile-drawer__index">01</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#projects" data-drawer-link><span>Selected Projects (05)</span><span class="mobile-drawer__index">02</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#skills" data-drawer-link><span>Engineering</span><span class="mobile-drawer__index">03</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#design" data-drawer-link><span>Design Thinking</span><span class="mobile-drawer__index">04</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#research" data-drawer-link><span>Research</span><span class="mobile-drawer__index">05</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#contact" data-drawer-link><span>Contact</span><span class="mobile-drawer__index">06</span></a></li>
+      </ul>
+    </nav>
+    <p class="mono-label">Navni Mahendroo · A Little Digital Universe</p>
+  </div>
+
+  <main id="main-content" data-page-main>
+    <section class="cs-hero" aria-labelledby="cs-title">
+      <div class="container">
+        <div class="cs-breadcrumb">
+          <a class="link-underline" href="../index.html#projects">← Selected Work</a>
+          <span class="mono-label">Case Study 04 of 05</span>
+        </div>
+
+        <div class="cs-hero__kicker">
+          <span class="section-header__rule" aria-hidden="true"></span>
+          <span class="mono-label">Humanitarian Logistics · Geospatial &amp; ML</span>
+        </div>
+
+        <h1 id="cs-title" class="heading-hero cs-hero__title">
+          Nexus
+        </h1>
+
+        <p class="prose-lead cs-hero__lead">
+          An intelligent disaster relief aggregation and volunteer-to-task matching engine built around
+          time-decay urgency scoring, 20 km spatial semantic deduplication, and pluggable assignment optimization.
+        </p>
+
+        <div class="cs-hero__actions">
+          <a class="btn-editorial" href="https://nexus-sigma-lake.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <span>Open Live App ↗</span>
+          </a>
+          <a class="btn-editorial btn-editorial--ghost" href="https://github.com/NavniMahendroo/Nexus" target="_blank" rel="noopener noreferrer">
+            <span>View Repository ↗</span>
+          </a>
+          <a class="btn-editorial btn-editorial--ghost" href="#architecture">
+            <span>Inspect Architecture ↓</span>
+          </a>
+        </div>
+
+        <dl class="cs-meta-ledger">
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Repository &amp; Deployment</dt>
+            <dd class="mono-value">NavniMahendroo/Nexus · Vercel + Render</dd>
+          </div>
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Core Mechanisms</dt>
+            <dd class="mono-value">Time-Decay Scoring · 20 km Dedup (0.85) · Greedy &amp; Hungarian</dd>
+          </div>
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Primary Stack</dt>
+            <dd class="mono-value">FastAPI · PostgreSQL / PostGIS · all-MiniLM-L6-v2 · React (Vite) · Leaflet · Tailwind</dd>
+          </div>
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Documentation Status</dt>
+            <dd class="mono-value">Verified Against Live GitHub README &amp; Deployed Endpoints</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="container cs-body">
+      <div class="cs-shell">
+        <aside class="cs-rail" aria-label="Case study sections">
+          <span class="mono-label cs-rail__label">Contents</span>
+          <nav class="cs-toc">
+            <a class="cs-toc__link" href="#overview" data-toc-link><span class="cs-toc__num">A</span>Overview &amp; Problem</a>
+            <a class="cs-toc__link" href="#contributions" data-toc-link><span class="cs-toc__num">B</span>Role &amp; Verification</a>
+            <a class="cs-toc__link" href="#architecture" data-toc-link><span class="cs-toc__num">C</span>System Architecture</a>
+            <a class="cs-toc__link" href="#decisions" data-toc-link><span class="cs-toc__num">D</span>Algorithmic Design</a>
+            <a class="cs-toc__link" href="#challenges" data-toc-link><span class="cs-toc__num">E</span>Challenges &amp; Constraints</a>
+            <a class="cs-toc__link" href="#showcase" data-toc-link><span class="cs-toc__num">F</span>Visual Showcase</a>
+            <a class="cs-toc__link" href="#outcomes" data-toc-link><span class="cs-toc__num">G</span>Stack &amp; Links</a>
+          </nav>
+          <div class="cs-rail__repo">
+            <span class="mono-label">Verified Source</span>
+            <a class="link-underline" href="https://github.com/NavniMahendroo/Nexus" target="_blank" rel="noopener noreferrer">NavniMahendroo/Nexus ↗</a>
+          </div>
+        </aside>
+
+        <article class="cs-article" data-case-article>
+          <!-- A / OVERVIEW -->
+          <section id="overview" class="cs-section" aria-labelledby="sec-overview">
+            <div class="cs-section__head">
+              <span class="mono-label">Section A · Problem Framing</span>
+              <h2 id="sec-overview" class="heading-section">Triage &amp; Dispatch Under Unstructured Field Noise</h2>
+            </div>
+
+            <div class="cs-prose-grid">
+              <div>
+                <h3 class="heading-sub" style="margin-bottom: var(--space-3);">What Nexus Solves</h3>
+                <p class="prose">
+                  During emergency relief operations, coordinators receive overlapping, unstructured field reports
+                  describing the same shortages or incidents across fragmented messages. Dispatching volunteers
+                  without spatial deduplication wastes scarce responder capacity on duplicate tasks.
+                </p>
+              </div>
+              <div>
+                <h3 class="heading-sub" style="margin-bottom: var(--space-3);">Why It Matters</h3>
+                <p class="prose">
+                  Combining geospatial scoping (a 20 km radius in PostGIS), semantic similarity via Sentence
+                  Transformers, time-decay urgency scoring, and structured matching algorithms helps route relief
+                  volunteers to verified high-urgency tasks accurately.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- B / CONTRIBUTIONS -->
+          <section id="contributions" class="cs-section" aria-labelledby="sec-contributions">
+            <div class="cs-section__head">
+              <span class="mono-label">Section B · Role &amp; Verification Scope</span>
+              <h2 id="sec-contributions" class="heading-section">Verified System Contributions</h2>
+            </div>
+
+            <p class="prose">
+              Built and deployed (<a class="link-underline" href="https://github.com/NavniMahendroo/Nexus" target="_blank" rel="noopener noreferrer">GitHub ↗</a> ·
+              <a class="link-underline" href="https://nexus-sigma-lake.vercel.app/" target="_blank" rel="noopener noreferrer">Frontend ↗</a> ·
+              <a class="link-underline" href="https://nexus-74hw.onrender.com/" target="_blank" rel="noopener noreferrer">Backend API ↗</a>)
+              with verified technical components spanning ingestion, ML embeddings, spatial indexing, and assignment:
+            </p>
+
+            <ul class="cs-list">
+              <li>PostgreSQL + PostGIS schema across <code>need_reports</code>, <code>tasks</code>, <code>volunteers</code>, <code>assignments</code>, and <code>duplicate_candidates</code> using <code>Geography(Point, srid=4326)</code> and GiST spatial indices.</li>
+              <li>Dynamic urgency scoring engine (<code>0.0–10.0</code> scale) decoupling critical Severity Weight from <code>e<sup>-0.1t</sup></code> time-decaying corroboration and <code>log10(population)</code> scores.</li>
+              <li>Spatial-semantic deduplication pairing database-level <code>ST_DWithin</code> filtering (<code>DUPLICATE_SEARCH_RADIUS_KM = 20.0</code>) with local 384-dim <code>all-MiniLM-L6-v2</code> cosine similarity (<code>threshold = 0.85</code>).</li>
+              <li>Pluggable volunteer matching engine comparing fast Greedy allocation (<code>O(T·V)</code>) against global Kuhn-Munkres / Hungarian matching (<code>O(n<sup>3</sup>)</code>) over vectorized NumPy Haversine matrices via <code>/api/matching/compare</code>.</li>
+            </ul>
+          </section>
+
+          <!-- C / INTERACTIVE ARCHITECTURE -->
+          <section id="architecture" class="cs-section" aria-labelledby="sec-architecture">
+            <div class="cs-section__head">
+              <span class="mono-label">Section C · Verified Pipeline Boundaries</span>
+              <h2 id="sec-architecture" class="heading-section">Geospatial Triage &amp; Matching Pipeline</h2>
+            </div>
+
+            <p class="prose">
+              Select or arrow-navigate each verified subsystem node below.
+            </p>
+
+            <div class="arch-explorer" data-arch-explorer>
+              <div class="arch-explorer__header">
+                <span class="mono-label">Interactive System Diagram · Nexus</span>
+                <span class="mono-label">Use Click or ← → Arrow Keys</span>
+              </div>
+
+              <div class="arch-diagram" role="tablist" aria-label="Nexus architecture components">
+                <div class="arch-tier">
+                  <span class="arch-tier__label">01 · Map Interface &amp; Report Ingestion</span>
+                  <div class="arch-tier__nodes">
+                    <button type="button" class="arch-node" role="tab" id="nx-tab-ui" aria-controls="nx-panel-ui" aria-selected="true">
+                      <span class="arch-node__role">Frontend · React + Leaflet</span>
+                      <span class="arch-node__title">Triage Map Workspace</span>
+                      <span class="arch-node__io">Unstructured reports &amp; spatial dispatch view</span>
+                    </button>
+                    <button type="button" class="arch-node" role="tab" id="nx-tab-api" aria-controls="nx-panel-api" aria-selected="false">
+                      <span class="arch-node__role">Backend · FastAPI</span>
+                      <span class="arch-node__title">Aggregation &amp; Scoring API</span>
+                      <span class="arch-node__io">Time-decay urgency ranking &amp; orchestration</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="arch-flow-arrow" aria-hidden="true">20 km Spatial Index + Embedding Filter → Task Assignment</div>
+
+                <div class="arch-tier">
+                  <span class="arch-tier__label">02 · Spatial Dedup &amp; Pluggable Matching</span>
+                  <div class="arch-tier__nodes">
+                    <button type="button" class="arch-node" role="tab" id="nx-tab-geo" aria-controls="nx-panel-geo" aria-selected="false">
+                      <span class="arch-node__role">Spatial + NLP · PostGIS &amp; ST</span>
+                      <span class="arch-node__title">20 km Semantic Deduplicator</span>
+                      <span class="arch-node__io">Spatial candidate radius + Sentence Transformers</span>
+                    </button>
+                    <button type="button" class="arch-node" role="tab" id="nx-tab-match" aria-controls="nx-panel-match" aria-selected="false">
+                      <span class="arch-node__role">Optimization · Pluggable</span>
+                      <span class="arch-node__title">Greedy / Hungarian Matcher</span>
+                      <span class="arch-node__io">Pairs verified tasks to available relief volunteers</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="arch-inspector">
+                <div class="arch-panel" role="tabpanel" id="nx-panel-ui" aria-labelledby="nx-tab-ui">
+                  <div>
+                    <span class="mono-label">Selected Component · Triage Map Workspace</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">React (Vite), Leaflet &amp; Tailwind CSS</h3>
+                    <p class="prose">
+                      Presents geographically anchored relief requests and volunteer assignments via Leaflet
+                      layers backed by the FastAPI API.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Verified Technologies</span>
+                      <span class="mono-value">React (Vite), Leaflet, Tailwind CSS</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-panel" role="tabpanel" id="nx-panel-api" aria-labelledby="nx-tab-api">
+                  <div>
+                    <span class="mono-label">Selected Component · Aggregation &amp; Scoring</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">FastAPI &amp; Exponential Urgency Engine</h3>
+                    <p class="prose">
+                      Ingests single and bulk CSV/Excel reports (<code>POST /api/reports/</code>, <code>/bulk</code>),
+                      normalizes categories, and enforces a report-driven workflow so Tasks only spawn from
+                      verified Need Reports. Scores urgency as <code>Severity Weight + (Corroboration + Population) × e<sup>-0.1t</sup></code>.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Verified Routers</span>
+                      <span class="mono-value">Auth (PyJWT), Need Reports, Tasks, Matching, Admin, Volunteers</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-panel" role="tabpanel" id="nx-panel-geo" aria-labelledby="nx-tab-geo">
+                  <div>
+                    <span class="mono-label">Selected Component · Spatial + Semantic Dedup</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">PostGIS ST_DWithin + all-MiniLM-L6-v2</h3>
+                    <p class="prose">
+                      Filters same-category candidates within 20 km using PostGIS <code>Geography(Point, 4326)</code>
+                      and GiST indices, then evaluates 384-dim sentence embeddings in memory. Pairs with cosine
+                      similarity &ge; <code>0.85</code> create <code>DuplicateCandidate</code> flags for admin merge or reject.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Verified Constants</span>
+                      <span class="mono-value">20.0 km radius · 384-d MiniLM · 0.85 cosine threshold</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-panel" role="tabpanel" id="nx-panel-match" aria-labelledby="nx-tab-match">
+                  <div>
+                    <span class="mono-label">Selected Component · Assignment Engine</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">Greedy O(T·V) vs. Hungarian O(n³)</h3>
+                    <p class="prose">
+                      Precomputes the <code>T × V</code> Haversine matrix in vectorized NumPy once to avoid
+                      <code>N+1</code> DB queries, then runs either Greedy pairing or optimal Kuhn-Munkres
+                      bipartite matching with side-by-side comparison via <code>GET /api/matching/compare</code>.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Strategies</span>
+                      <span class="mono-value">Greedy assignment · Optimal Hungarian algorithm</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- D / DECISIONS -->
+          <section id="decisions" class="cs-section" aria-labelledby="sec-decisions">
+            <div class="cs-section__head">
+              <span class="mono-label">Section D · Algorithmic Choices</span>
+              <h2 id="sec-decisions" class="heading-section">Verified Design Decisions</h2>
+            </div>
+
+            <div class="cs-decisions">
+              <div class="cs-decision">
+                <div class="cs-decision__aside">
+                  <span class="mono-label">Decision 01</span>
+                  <h3 class="heading-sub">Spatial Bounding Before Semantic Embedding Match</h3>
+                </div>
+                <div>
+                  <p class="prose">
+                    Constraining duplicate comparison inside a 20 km PostGIS spatial radius avoids comparing
+                    every report globally, ensuring semantically similar shortages in distant zones are not
+                    falsely merged as duplicates.
+                  </p>
+                </div>
+              </div>
+
+              <div class="cs-decision">
+                <div class="cs-decision__aside">
+                  <span class="mono-label">Decision 02</span>
+                  <h3 class="heading-sub">Pluggable Greedy &amp; Hungarian Matching</h3>
+                </div>
+                <div>
+                  <p class="prose">
+                    Separating the matcher as pluggable Greedy and Hungarian strategies supports contrasting
+                    fast local allocation against optimal global bipartite volunteer-to-task assignment.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- E / CHALLENGES -->
+          <section id="challenges" class="cs-section" aria-labelledby="sec-challenges">
+            <div class="cs-section__head">
+              <span class="mono-label">Section E · Engineering Trade-Offs</span>
+              <h2 id="sec-challenges" class="heading-section">Challenges &amp; Verified Solutions</h2>
+            </div>
+
+            <div class="cs-challenges">
+              <article class="cs-challenge">
+                <span class="mono-label">Challenge 01 · Spatial Query Overhead</span>
+                <h3 class="heading-sub">Avoiding N+1 Database Roundtrips &amp; Full Table Scans</h3>
+                <p class="prose">
+                  Combining <code>ST_DWithin</code> pre-filtering (<code>20 km</code>) over GiST indices with
+                  in-memory cosine similarity and a single vectorized NumPy Haversine matrix avoids full table
+                  scans during deduplication and <code>N+1</code> spatial queries during volunteer assignment.
+                </p>
+              </article>
+
+              <article class="cs-challenge">
+                <span class="mono-label">Challenge 02 · Task Integrity</span>
+                <h3 class="heading-sub">Decoupling Critical Severity &amp; Enforcing Report Provenance</h3>
+                <p class="prose">
+                  Time decay must lower minor stale logs without burying critical infrastructure emergencies, and
+                  tasks must not drift from field facts. Decoupling Severity Weight from <code>e<sup>-0.1t</sup></code>
+                  and restricting task creation solely to converted or merged Need Reports preserves operational trust.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- F / VISUAL SHOWCASE -->
+          <section id="showcase" class="cs-section" aria-labelledby="sec-showcase">
+            <div class="cs-section__head">
+              <span class="mono-label">Section F · Visual Artifacts</span>
+              <h2 id="sec-showcase" class="heading-section">Deduplication Schematic &amp; Screenshot Slot</h2>
+            </div>
+
+            <div class="cs-figures">
+              <figure class="specimen-frame">
+                <div class="cs-figure__canvas">
+                  <svg class="cs-figure__svg" viewBox="0 0 320 190" fill="none" aria-label="Schematic of 20 km spatial radius deduplication and bipartite volunteer-to-task matching">
+                    <circle cx="96" cy="95" r="46" stroke="#737A50" stroke-width="1" stroke-dasharray="3 3"/>
+                    <circle cx="84" cy="78" r="6" fill="#A5A486" stroke="currentColor" stroke-width="1.2"/>
+                    <circle cx="108" cy="108" r="6" fill="#A5A486" stroke="currentColor" stroke-width="1.2"/>
+                    <circle cx="236" cy="54" r="6" stroke="currentColor" stroke-width="1.2"/>
+                    <circle cx="236" cy="95" r="6" fill="#D9CFBA" stroke="currentColor" stroke-width="1.2"/>
+                    <circle cx="236" cy="136" r="6" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M90 78l140 17M114 108l116-54" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M90 78h140M114 108l116 28" stroke="#A5A486" stroke-width="0.9" stroke-dasharray="3 3"/>
+                    <text x="58" y="156" fill="#737A50" font-family="DM Mono, monospace" font-size="8.5">20 KM DEDUP RADIUS</text>
+                    <text x="192" y="168" fill="currentColor" font-family="DM Mono, monospace" font-size="8.5">GREEDY / HUNGARIAN</text>
+                  </svg>
+                </div>
+                <figcaption class="specimen-frame__meta">
+                  <span class="mono-label">Schematic Fig. 01</span>
+                  <span class="mono-value">Spatial Radius Dedup &amp; Bipartite Assignment</span>
+                </figcaption>
+              </figure>
+
+              <figure class="specimen-frame">
+                <div class="cs-figure__canvas cs-figure__canvas--placeholder">
+                  <div>
+                    <span class="mono-label">Screenshot Placeholder</span>
+                    <p class="about__portrait-note" style="margin-top: var(--space-2);">
+                      Reserved for verified Leaflet map &amp; triage capture<br><code>assets/images/nexus-map.png</code>
+                    </p>
+                  </div>
+                </div>
+                <figcaption class="specimen-frame__meta">
+                  <span class="mono-label">Visual Slot 02</span>
+                  <span class="mono-value">Leaflet Triage Map · Capture Pending</span>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <!-- G / OUTCOMES -->
+          <section id="outcomes" class="cs-section" aria-labelledby="sec-outcomes">
+            <div class="cs-section__head">
+              <span class="mono-label">Section G · Verified Deployment &amp; Stack</span>
+              <h2 id="sec-outcomes" class="heading-section">Live Deployment, Stack &amp; Repository</h2>
+            </div>
+
+            <div class="cs-callout">
+              <span class="mono-label">Deployed Endpoints</span>
+              <p class="prose">
+                Live frontend deployed on <a class="link-underline" href="https://nexus-sigma-lake.vercel.app/" target="_blank" rel="noopener noreferrer">Vercel ↗</a>
+                backed by the FastAPI service on <a class="link-underline" href="https://nexus-74hw.onrender.com/" target="_blank" rel="noopener noreferrer">Render ↗</a>,
+                with reproducible seeding and Alembic migrations in <a class="link-underline" href="https://github.com/NavniMahendroo/Nexus" target="_blank" rel="noopener noreferrer">NavniMahendroo/Nexus ↗</a>.
+              </p>
+            </div>
+
+            <ul class="tag-list" aria-label="Nexus verified technology stack">
+              <li class="tag">FastAPI</li>
+              <li class="tag">PostgreSQL / PostGIS</li>
+              <li class="tag">SQLAlchemy &amp; Alembic</li>
+              <li class="tag">all-MiniLM-L6-v2</li>
+              <li class="tag">NumPy (Vectorized Haversine)</li>
+              <li class="tag">React (Vite)</li>
+              <li class="tag">Leaflet</li>
+              <li class="tag">Tailwind CSS</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </div>
+
+    <nav class="cs-pagination" aria-label="Case study pagination">
+      <div class="container cs-pagination__grid">
+        <a class="cs-page-card" href="./portfolio.html">
+          <span class="mono-label">← Previous Case Study</span>
+          <span class="heading-sub">03 · Portfolio</span>
+        </a>
+        <a class="cs-page-card cs-page-card--next" href="./coalguard.html">
+          <span class="mono-label">Next Case Study →</span>
+          <span class="heading-sub">05 · CoalGuard</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="mono-label">© <span data-current-year>2026</span> Navni Mahendroo · Delhi, India</p>
+      <p class="mono-label"><a class="link-underline" href="../index.html#projects">Back to Selected Work</a></p>
+    </div>
+  </footer>
+</body>
+</html>

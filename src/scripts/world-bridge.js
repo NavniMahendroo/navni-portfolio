@@ -24,7 +24,25 @@ export async function initWorldBridge() {
     return null;
   }
 
+  const fallbackEl = stage.querySelector("[data-world-fallback], .hero__stage-fallback");
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const setFallbackHidden = (hidden) => {
+    stage.classList.toggle("is-world-ready", hidden);
+    if (!fallbackEl) return;
+
+    if (hidden) {
+      fallbackEl.setAttribute("aria-hidden", "true");
+      if ("inert" in fallbackEl) {
+        fallbackEl.inert = true;
+      }
+    } else {
+      fallbackEl.removeAttribute("aria-hidden");
+      if ("inert" in fallbackEl) {
+        fallbackEl.inert = false;
+      }
+    }
+  };
 
   const state = {
     webglSupported: hasWebGLSupport(),
@@ -33,7 +51,7 @@ export async function initWorldBridge() {
     destroy() {
       this.engine?.dispose?.();
       this.engine = null;
-      stage.classList.remove("is-world-ready");
+      setFallbackHidden(false);
     },
   };
 
@@ -53,15 +71,15 @@ export async function initWorldBridge() {
       container: stage,
       reducedMotion: state.reducedMotion,
       onReady: () => {
-        stage.classList.add("is-world-ready");
+        setFallbackHidden(true);
       },
       onError: () => {
-        stage.classList.remove("is-world-ready");
+        setFallbackHidden(false);
       },
     });
   } catch {
     // Graceful fallback: keep static botanical SVG visible with zero layout shift
-    stage.classList.remove("is-world-ready");
+    setFallbackHidden(false);
     state.engine = null;
   }
 

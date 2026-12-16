@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WalletGo Case Study — Personalized 6-week liquidity forecasting, tiered Prophet/heuristic model routing, natural-language what-if simulation, and deterministic AI fallbacks.">
+  <meta name="theme-color" content="#F2EBDD">
+  <title>WalletGo Case Study — NAVNI</title>
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="style" href="../src/styles/reset.css">
+  <link rel="preload" as="style" href="../src/styles/tokens.css">
+  <link rel="preload" as="style" href="../src/styles/typography.css">
+  <link rel="preload" as="style" href="../src/styles/layout.css">
+  <link rel="preload" as="style" href="../src/styles/components.css">
+  <link rel="preload" as="style" href="../src/styles/sections.css">
+  <link rel="stylesheet" href="../src/styles/main.css">
+  <link rel="stylesheet" href="../src/styles/case-study.css">
+
+  <script type="module" src="../src/scripts/main.js"></script>
+  <script type="module" src="../src/scripts/case-study.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" data-reading-progress></div>
+  </div>
+
+  <header class="site-header" data-site-header>
+    <div class="container site-header__inner">
+      <a class="brand-mark" href="../index.html#hero" aria-label="Navni Mahendroo — Home">
+        <svg class="brand-mark__emblem" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5"/>
+          <path d="M7.5 14.5c2-3.5 4-4.5 4.5-4.5s2.5 1 4.5 4.5c-1.5 2-3 2.75-4.5 2.75s-3-.75-4.5-2.75Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M12 10c0-3 1.8-5 4-5.5-.4 2.5-1.6 4.5-4 5.5Z" fill="currentColor"/>
+        </svg>
+        <span>NAVNI</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="../index.html#about" data-nav-link>About</a></li>
+          <li><a class="site-nav__link" href="../index.html#projects" data-nav-link aria-current="true">Projects</a></li>
+          <li><a class="site-nav__link" href="../index.html#skills" data-nav-link>Engineering</a></li>
+          <li><a class="site-nav__link" href="../index.html#design" data-nav-link>Design</a></li>
+          <li><a class="site-nav__link" href="../index.html#research" data-nav-link>Research</a></li>
+          <li><a class="site-nav__link" href="../index.html#contact" data-nav-link>Contact</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu" data-nav-toggle>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" hidden data-mobile-drawer>
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-drawer__list">
+        <li><a class="mobile-drawer__link" href="../index.html#about" data-drawer-link><span>About</span><span class="mobile-drawer__index">01</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#projects" data-drawer-link><span>Selected Projects (05)</span><span class="mobile-drawer__index">02</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#skills" data-drawer-link><span>Engineering</span><span class="mobile-drawer__index">03</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#design" data-drawer-link><span>Design Thinking</span><span class="mobile-drawer__index">04</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#research" data-drawer-link><span>Research</span><span class="mobile-drawer__index">05</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#contact" data-drawer-link><span>Contact</span><span class="mobile-drawer__index">06</span></a></li>
+      </ul>
+    </nav>
+    <p class="mono-label">Navni Mahendroo · A Little Digital Universe</p>
+  </div>
+
+  <main id="main-content" data-page-main>
+    <section class="cs-hero" aria-labelledby="cs-title">
+      <div class="container">
+        <div class="cs-breadcrumb">
+          <a class="link-underline" href="../index.html#projects">← Selected Work</a>
+          <span class="mono-label">Case Study 01 of 05</span>
+        </div>
+
+        <div class="cs-hero__kicker">
+          <span class="section-header__rule" aria-hidden="true"></span>
+          <span class="mono-label">AI Financial Systems · Liquidity &amp; Planning</span>
+        </div>
+
+        <h1 id="cs-title" class="heading-hero cs-hero__title">
+          WalletGo
+        </h1>
+
+        <p class="prose-lead cs-hero__lead">
+          A personalized liquidity forecasting and goal-based savings planner designed around one everyday question:
+          <em>“Will I have enough money over the next six weeks?”</em>
+        </p>
+
+        <div class="cs-hero__actions">
+          <a class="btn-editorial" href="https://github.com/tanuj403719/WALLETGO" target="_blank" rel="noopener noreferrer">
+            <span>View Repository ↗</span>
+          </a>
+          <a class="btn-editorial btn-editorial--ghost" href="#architecture">
+            <span>Inspect Architecture ↓</span>
+          </a>
+        </div>
+
+        <dl class="cs-meta-ledger">
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Role &amp; Ownership</dt>
+            <dd class="mono-value">Product Scoping, Service Architecture &amp; AI/Forecasting Integration</dd>
+          </div>
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Recognition</dt>
+            <dd class="mono-value">Top 50 Semifinalist · NatWest Code for Purpose (2026)</dd>
+          </div>
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Primary Stack</dt>
+            <dd class="mono-value">Python · FastAPI · Facebook Prophet · Gemini SDK · React (Vite) · SQLite</dd>
+          </div>
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Status</dt>
+            <dd class="mono-value">Completed Hackathon Build (2026)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="container cs-body">
+      <div class="cs-shell">
+        <aside class="cs-rail" aria-label="Case study sections">
+          <span class="mono-label cs-rail__label">Contents</span>
+          <nav class="cs-toc">
+            <a class="cs-toc__link" href="#overview" data-toc-link><span class="cs-toc__num">A</span>Overview &amp; Problem</a>
+            <a class="cs-toc__link" href="#contributions" data-toc-link><span class="cs-toc__num">B</span>Role &amp; Contributions</a>
+            <a class="cs-toc__link" href="#architecture" data-toc-link><span class="cs-toc__num">C</span>System Architecture</a>
+            <a class="cs-toc__link" href="#decisions" data-toc-link><span class="cs-toc__num">D</span>Engineering Decisions</a>
+            <a class="cs-toc__link" href="#challenges" data-toc-link><span class="cs-toc__num">E</span>Challenges &amp; Solutions</a>
+            <a class="cs-toc__link" href="#showcase" data-toc-link><span class="cs-toc__num">F</span>Visual Showcase</a>
+            <a class="cs-toc__link" href="#outcomes" data-toc-link><span class="cs-toc__num">G</span>Outcomes &amp; Links</a>
+          </nav>
+          <div class="cs-rail__repo">
+            <span class="mono-label">Verified Source</span>
+            <a class="link-underline" href="https://github.com/tanuj403719/WALLETGO" target="_blank" rel="noopener noreferrer">tanuj403719/WALLETGO ↗</a>
+          </div>
+        </aside>
+
+        <article class="cs-article" data-case-article>
+          <!-- A / OVERVIEW -->
+          <section id="overview" class="cs-section" aria-labelledby="sec-overview">
+            <div class="cs-section__head">
+              <span class="mono-label">Section A · Problem Framing</span>
+              <h2 id="sec-overview" class="heading-section">Forward-Looking Cash Clarity</h2>
+            </div>
+
+            <div class="cs-prose-grid">
+              <div>
+                <h3 class="heading-sub" style="margin-bottom: var(--space-3);">What WalletGo Solves</h3>
+                <p class="prose">
+                  Conventional personal finance trackers act as passive rear-view mirrors: they categorize
+                  expenses after money has already left the account. Users planning rent, tuition, or short-term
+                  goals instead need a forward-looking liquidity signal—whether current balance and recurring
+                  patterns will cover upcoming obligations over the next 6 weeks.
+                </p>
+              </div>
+              <div>
+                <h3 class="heading-sub" style="margin-bottom: var(--space-3);">Why It Matters</h3>
+                <p class="prose">
+                  Blindly gating features behind months of historical bank logs excludes new users on day one,
+                  while opaque AI advice risks suggesting impossible spending cuts. WalletGo pairs progressive
+                  time-series forecasting with feasibility-checked savings cuts and trilingual guidance
+                  (English, Hindi, and Hinglish) tailored for broader South Asian accessibility.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- B / ROLE & CONTRIBUTIONS -->
+          <section id="contributions" class="cs-section" aria-labelledby="sec-contributions">
+            <div class="cs-section__head">
+              <span class="mono-label">Section B · Role &amp; Ownership</span>
+              <h2 id="sec-contributions" class="heading-section">Product Scoping &amp; Full-Stack Execution</h2>
+            </div>
+
+            <p class="prose">
+              Built in collaboration within a hackathon team (<a class="link-underline" href="https://github.com/tanuj403719/WALLETGO" target="_blank" rel="noopener noreferrer">repository ↗</a>),
+              where my documented product and engineering ownership centered on scoping, service decomposition,
+              model routing, AI reliability, and goal/what-if workflows:
+            </p>
+
+            <ul class="cs-list">
+              <li>Scoped the 6-week liquidity forecasting experience around a FastAPI gateway orchestrating 4 microservices so forecasting compute and LLM latency never block core transaction flows.</li>
+              <li>Defined and implemented tiered forecast routing (heuristic model &lt; 30 days, hybrid model at 30–89 days, Facebook Prophet at 90+ days) returning balance trajectories with confidence intervals.</li>
+              <li>Shipped the Goal-Based Forecaster computing required monthly savings and up to 5 AI-generated spending-cut recommendations (pause / trim / swap) gated by a feasibility check.</li>
+              <li>Implemented the natural-language “what-if” simulator converting plain-text spending questions into simulated transactions that immediately recalculate the 6-week forecast.</li>
+              <li>Engineered deterministic fallback paths and explicit Gemini rate-limit error handling alongside trilingual (English / Hindi / Hinglish) AI guidance.</li>
+            </ul>
+
+            <div class="cs-callout cs-callout--notice">
+              <span class="mono-label">Team Attribution Note</span>
+              <p class="prose">
+                The repository is hosted under teammate account <code>tanuj403719/WALLETGO</code>. Detailed
+                per-contributor commit splits outside my documented architecture, model-routing, and AI
+                service ownership are kept unassumed pending direct repository verification.
+              </p>
+            </div>
+          </section>
+
+          <!-- C / INTERACTIVE ARCHITECTURE -->
+          <section id="architecture" class="cs-section" aria-labelledby="sec-architecture">
+            <div class="cs-section__head">
+              <span class="mono-label">Section C · Service Boundaries</span>
+              <h2 id="sec-architecture" class="heading-section">Four-Service Gateway Architecture</h2>
+            </div>
+
+            <p class="prose">
+              Select or arrow-navigate any node below to inspect its service boundary, inputs/outputs, and
+              failure-mode contract.
+            </p>
+
+            <div class="arch-explorer" data-arch-explorer>
+              <div class="arch-explorer__header">
+                <span class="mono-label">Interactive System Diagram · WalletGo</span>
+                <span class="mono-label">Use Click or ← → Arrow Keys</span>
+              </div>
+
+              <div class="arch-diagram" role="tablist" aria-label="WalletGo architecture components">
+                <div class="arch-tier">
+                  <span class="arch-tier__label">01 · Presentation &amp; API Entry</span>
+                  <div class="arch-tier__nodes">
+                    <button type="button" class="arch-node" role="tab" id="wg-tab-ui" aria-controls="wg-panel-ui" aria-selected="true">
+                      <span class="arch-node__role">Frontend · React (Vite)</span>
+                      <span class="arch-node__title">Client Workspace</span>
+                      <span class="arch-node__io">Transactions, Goal form, What-If prompt &amp; 6-wk chart</span>
+                    </button>
+                    <button type="button" class="arch-node" role="tab" id="wg-tab-gw" aria-controls="wg-panel-gw" aria-selected="false">
+                      <span class="arch-node__role">Gateway · FastAPI</span>
+                      <span class="arch-node__title">API Orchestrator</span>
+                      <span class="arch-node__io">Routes CRUD, forecasting &amp; AI calls cleanly</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="arch-flow-arrow" aria-hidden="true">Decoupled Domain Boundaries</div>
+
+                <div class="arch-tier">
+                  <span class="arch-tier__label">02 · Data, Forecasting &amp; AI Services</span>
+                  <div class="arch-tier__nodes">
+                    <button type="button" class="arch-node" role="tab" id="wg-tab-data" aria-controls="wg-panel-data" aria-selected="false">
+                      <span class="arch-node__role">Persistence · SQLite / Pandas</span>
+                      <span class="arch-node__title">Data &amp; Ledger Service</span>
+                      <span class="arch-node__io">Transaction history &amp; day-depth calculation</span>
+                    </button>
+                    <button type="button" class="arch-node" role="tab" id="wg-tab-fc" aria-controls="wg-panel-fc" aria-selected="false">
+                      <span class="arch-node__role">ML · Prophet / Heuristic</span>
+                      <span class="arch-node__title">Forecasting Engine</span>
+                      <span class="arch-node__io">Tiered 6-week liquidity &amp; confidence intervals</span>
+                    </button>
+                    <button type="button" class="arch-node" role="tab" id="wg-tab-ai" aria-controls="wg-panel-ai" aria-selected="false">
+                      <span class="arch-node__role">LLM · Gemini SDK</span>
+                      <span class="arch-node__title">AI Advisory Service</span>
+                      <span class="arch-node__io">Spending cuts, What-If parsing &amp; trilingual guidance</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="arch-inspector">
+                <div class="arch-panel" role="tabpanel" id="wg-panel-ui" aria-labelledby="wg-tab-ui">
+                  <div>
+                    <span class="mono-label">Selected Component · Client Workspace</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">React (Vite) Interface</h3>
+                    <p class="prose">
+                      Renders the 6-week balance projection alongside confidence bands, surfaces feasibility
+                      warnings when target savings exceed realistic income/expense headroom, and supports
+                      natural-language “what-if” queries without page reloads.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Inputs</span>
+                      <span class="mono-value">User transactions, target goal amount/date, natural-language prompt</span>
+                    </div>
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Outputs</span>
+                      <span class="mono-value">REST requests to FastAPI gateway; interactive 6-wk forecast bands</span>
+                    </div>
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Resilience Contract</span>
+                      <span class="mono-value">Core transaction ledger remains unblocked even during AI latency</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-panel" role="tabpanel" id="wg-panel-gw" aria-labelledby="wg-tab-gw">
+                  <div>
+                    <span class="mono-label">Selected Component · API Orchestrator</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">FastAPI Microservice Gateway</h3>
+                    <p class="prose">
+                      Coordinates across the data, forecasting, and AI microservices while keeping request
+                      lifecycles isolated so heavier Prophet fits or external LLM requests cannot stall core
+                      transaction writes.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Service Topology</span>
+                      <span class="mono-value">4-service split (Gateway, Data, Forecasting, AI Advisory)</span>
+                    </div>
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Outputs</span>
+                      <span class="mono-value">Unified JSON payload with forecast series, goal feasibility &amp; cuts</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-panel" role="tabpanel" id="wg-panel-data" aria-labelledby="wg-tab-data">
+                  <div>
+                    <span class="mono-label">Selected Component · Data &amp; Ledger Service</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">SQLite, Pandas &amp; NumPy</h3>
+                    <p class="prose">
+                      Stores historical expense/income records in SQLite and prepares clean daily cash-flow
+                      series via Pandas and NumPy, determining how many days of verified user history exist
+                      before routing to the appropriate forecast tier.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Inputs</span>
+                      <span class="mono-value">Logged transactions + simulated “what-if” deltas</span>
+                    </div>
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Outputs</span>
+                      <span class="mono-value">Resampled cash series + history-length classification (&lt;30d / 30–89d / 90+d)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-panel" role="tabpanel" id="wg-panel-fc" aria-labelledby="wg-tab-fc">
+                  <div>
+                    <span class="mono-label">Selected Component · Forecasting Engine</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">Tiered Model Router</h3>
+                    <p class="prose">
+                      Routes series under 30 days to a deterministic heuristic baseline, 30–89 days to a
+                      hybrid approach, and 90+ days to Facebook Prophet for 6-week forecasts with confidence
+                      intervals—so every user receives a working curve on day one.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Fallback Rule</span>
+                      <span class="mono-value">Deterministic forecast fallback if statistical fit cannot converge</span>
+                    </div>
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Outputs</span>
+                      <span class="mono-value">Daily 42-day projected balance + upper/lower confidence bounds</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-panel" role="tabpanel" id="wg-panel-ai" aria-labelledby="wg-tab-ai">
+                  <div>
+                    <span class="mono-label">Selected Component · AI Advisory Service</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">Gemini SDK + Feasibility Gate</h3>
+                    <p class="prose">
+                      Translates natural-language what-if scenarios into simulated transactions, recommends up
+                      to 5 concrete spending cuts (pause, trim, or swap) in English, Hindi, or Hinglish, and
+                      validates goals with a mathematical feasibility gate before generating plans.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Quota Protection</span>
+                      <span class="mono-value">Automatic SDK retries disabled; rate-limit errors caught explicitly</span>
+                    </div>
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Fallback</span>
+                      <span class="mono-value">Returns deterministic rule-based savings response when API fails</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- D / ENGINEERING DECISIONS -->
+          <section id="decisions" class="cs-section" aria-labelledby="sec-decisions">
+            <div class="cs-section__head">
+              <span class="mono-label">Section D · Key Trade-Offs</span>
+              <h2 id="sec-decisions" class="heading-section">Product &amp; Engineering Decisions</h2>
+            </div>
+
+            <div class="cs-decisions">
+              <div class="cs-decision">
+                <div class="cs-decision__aside">
+                  <span class="mono-label">Decision 01</span>
+                  <h3 class="heading-sub">Tiered Forecasting Over Cold-Start Blocking</h3>
+                </div>
+                <div>
+                  <p class="prose">
+                    Facebook Prophet needs multi-month history to model seasonality reliably. Rather than
+                    forcing a cold-start wait period or returning noisy Prophet fits on 7 days of data, I
+                    defined tiered routing: heuristic (&lt;30 days), hybrid (30–89 days), and Prophet (90+ days).
+                  </p>
+                  <p class="cs-decision__tradeoff">
+                    <strong>Trade-off:</strong> Sacrifices uniform model complexity across all cohorts in exchange
+                    for immediate day-one utility and progressive accuracy as data accumulates.
+                  </p>
+                </div>
+              </div>
+
+              <div class="cs-decision">
+                <div class="cs-decision__aside">
+                  <span class="mono-label">Decision 02</span>
+                  <h3 class="heading-sub">Feasibility-Gated AI Recommendations</h3>
+                </div>
+                <div>
+                  <p class="prose">
+                    Goal planning enforces a mathematical check before prompting Gemini for up to 5 spending cuts
+                    (pause/trim/swap). Unrealistic target balances/dates are reclassified honestly rather than
+                    fabricating unattainable savings plans.
+                  </p>
+                  <p class="cs-decision__tradeoff">
+                    <strong>Trade-off:</strong> Limits optimistic AI responses on impossible goals to protect user
+                    trust in the underlying financial guidance.
+                  </p>
+                </div>
+              </div>
+
+              <div class="cs-decision">
+                <div class="cs-decision__aside">
+                  <span class="mono-label">Decision 03</span>
+                  <h3 class="heading-sub">Trilingual Guidance &amp; Service Isolation</h3>
+                </div>
+                <div>
+                  <p class="prose">
+                    Splitting transaction storage, forecasting, and AI advisory into decoupled services prevented
+                    LLM latency from stalling ledger actions, while supporting English, Hindi, and Hinglish
+                    widened usability across South Asian users.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- E / CHALLENGES -->
+          <section id="challenges" class="cs-section" aria-labelledby="sec-challenges">
+            <div class="cs-section__head">
+              <span class="mono-label">Section E · Engineering Resilience</span>
+              <h2 id="sec-challenges" class="heading-section">Challenges &amp; Solutions</h2>
+            </div>
+
+            <div class="cs-challenges">
+              <article class="cs-challenge">
+                <span class="mono-label">Challenge 01 · External API Fragility</span>
+                <h3 class="heading-sub">API Quota Exhaustion During Live Demos</h3>
+                <p class="prose">
+                  Default Gemini SDK retry loops compounded request timeouts and stalled responses when quota
+                  limits hit during hackathon testing. Disabling automatic SDK retries and catching rate-limit
+                  exceptions explicitly ahead of generic exception handlers allowed immediate deterministic
+                  fallback responses so workflows never broke without live API access.
+                </p>
+              </article>
+
+              <article class="cs-challenge">
+                <span class="mono-label">Challenge 02 · Interactive Simulation</span>
+                <h3 class="heading-sub">Conversational “What-If” Recalculation</h3>
+                <p class="prose">
+                  Users think in questions like <em>“What if I buy a laptop next week?”</em> rather than spreadsheet
+                  columns. Translating natural-language prompts into ephemeral simulated transaction entries let
+                  the same tiered forecasting pipeline recompute 6-week liquidity bands without mutating
+                  persisted ledger truth.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- F / VISUAL SHOWCASE -->
+          <section id="showcase" class="cs-section" aria-labelledby="sec-showcase">
+            <div class="cs-section__head">
+              <span class="mono-label">Section F · Visual Artifacts</span>
+              <h2 id="sec-showcase" class="heading-section">Forecasting Model &amp; Interface Slots</h2>
+            </div>
+
+            <div class="cs-figures">
+              <figure class="specimen-frame">
+                <div class="cs-figure__canvas">
+                  <svg class="cs-figure__svg" viewBox="0 0 320 190" fill="none" aria-label="Schematic of WalletGo 6-week tiered balance forecast with confidence interval and what-if simulation">
+                    <path d="M28 152h264M28 24v128" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+                    <path d="M28 122c38-12 64-32 104-26 30 5 52-24 88-30 22-4 44 2 72 14v32c-28-6-50-6-72-2-36 6-58 28-88 22-40-6-66 10-104 18Z" fill="#A5A486" fill-opacity="0.22"/>
+                    <path d="M28 122c38-12 64-32 104-26 30 5 52-24 88-30 22-4 44 2 72 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M168 92c34 10 68 24 124 30" stroke="#737A50" stroke-width="1.3" stroke-dasharray="4 3"/>
+                    <circle cx="168" cy="92" r="4" fill="#F2EBDD" stroke="currentColor" stroke-width="1.5"/>
+                    <text x="176" y="86" fill="currentColor" font-family="DM Mono, monospace" font-size="9">WHAT-IF EVENT</text>
+                    <text x="34" y="38" fill="#737A50" font-family="DM Mono, monospace" font-size="9">6-WEEK PROJECTION + BANDS</text>
+                  </svg>
+                </div>
+                <figcaption class="specimen-frame__meta">
+                  <span class="mono-label">Schematic Fig. 01</span>
+                  <span class="mono-value">Tiered 6-Wk Confidence Curve &amp; What-If Branch</span>
+                </figcaption>
+              </figure>
+
+              <figure class="specimen-frame">
+                <div class="cs-figure__canvas cs-figure__canvas--placeholder">
+                  <div>
+                    <span class="mono-label">Screenshot Placeholder</span>
+                    <p class="about__portrait-note" style="margin-top: var(--space-2);">
+                      Reserved for verified WalletGo UI capture<br><code>assets/images/walletgo-dashboard.png</code>
+                    </p>
+                  </div>
+                </div>
+                <figcaption class="specimen-frame__meta">
+                  <span class="mono-label">Visual Slot 02</span>
+                  <span class="mono-value">Goal Forecaster &amp; Savings-Cut Panel</span>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <!-- G / OUTCOMES -->
+          <section id="outcomes" class="cs-section" aria-labelledby="sec-outcomes">
+            <div class="cs-section__head">
+              <span class="mono-label">Section G · Verified Outcomes</span>
+              <h2 id="sec-outcomes" class="heading-section">Recognition, Stack &amp; Repository</h2>
+            </div>
+
+            <div class="cs-callout">
+              <span class="mono-label">Verified Recognition</span>
+              <h3 class="heading-sub">Top 50 Semifinalist — NatWest Code for Purpose Hackathon (2026)</h3>
+              <p class="prose">
+                Selected among the top 50 teams nationally after framing the liquidity problem, defending the
+                service-isolated forecasting architecture, and presenting working deterministic fallbacks to judges.
+              </p>
+            </div>
+
+            <ul class="tag-list" aria-label="WalletGo verified technology stack">
+              <li class="tag">Python</li>
+              <li class="tag">FastAPI</li>
+              <li class="tag">Facebook Prophet</li>
+              <li class="tag">Gemini SDK</li>
+              <li class="tag">Pandas &amp; NumPy</li>
+              <li class="tag">React (Vite)</li>
+              <li class="tag">SQLite</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </div>
+
+    <nav class="cs-pagination" aria-label="Case study pagination">
+      <div class="container cs-pagination__grid">
+        <a class="cs-page-card" href="./coalguard.html">
+          <span class="mono-label">← Previous Case Study</span>
+          <span class="heading-sub">05 · CoalGuard</span>
+        </a>
+        <a class="cs-page-card cs-page-card--next" href="./drift.html">
+          <span class="mono-label">Next Case Study →</span>
+          <span class="heading-sub">02 · Drift</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="mono-label">© <span data-current-year>2026</span> Navni Mahendroo · Delhi, India</p>
+      <p class="mono-label"><a class="link-underline" href="../index.html#projects">Back to Selected Work</a></p>
+    </div>
+  </footer>
+</body>
+</html>

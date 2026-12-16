@@ -184,6 +184,8 @@ export class WorldEngine {
   #startLoop() {
     if (this.rafId !== null) return;
     this.lastTimestamp = performance.now();
+    // Cap active render cadence around ~50 FPS so 120Hz+ displays avoid wasted shadow renders
+    const minFrameIntervalMs = 19.5;
 
     const tick = (now) => {
       if (!this.#shouldAnimate()) {
@@ -191,14 +193,17 @@ export class WorldEngine {
         return;
       }
 
-      // Clamp delta so resuming after a pause never causes a sudden jump
-      const delta = Math.min(0.05, Math.max(0, (now - this.lastTimestamp) / 1000));
-      this.lastTimestamp = now;
-      this.elapsed += delta;
+      const elapsedMs = now - this.lastTimestamp;
+      if (elapsedMs >= minFrameIntervalMs) {
+        // Clamp delta so resuming after a pause never causes a sudden jump
+        const delta = Math.min(0.05, Math.max(0, elapsedMs / 1000));
+        this.lastTimestamp = now;
+        this.elapsed += delta;
 
-      this.island.update(this.elapsed);
-      this.atmosphere.update(this.elapsed);
-      this.renderFrame();
+        this.island.update(this.elapsed);
+        this.atmosphere.update(this.elapsed);
+        this.renderFrame();
+      }
 
       this.rafId = requestAnimationFrame(tick);
     };

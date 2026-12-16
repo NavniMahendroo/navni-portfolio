@@ -1,18 +1,15 @@
 # NAVNI — A Little Digital Universe
 
-Personal portfolio of **Navni Mahendroo**, built from scratch with semantic HTML5, custom CSS3, vanilla JavaScript ES modules, and an isolated Three.js (`0.170.0`) WebGL subsystem rendering the hero Floating Moss Island.
+Personal portfolio of **Navni Mahendroo**, built from scratch with semantic HTML5, custom CSS3, vanilla JavaScript ES modules, dedicated interactive engineering case studies, and an isolated Three.js (`0.170.0`) Floating Moss Island hero habitat.
 
 ---
 
 ## Current Status
 
-- **Milestone 1 — Design System & Homepage Skeleton:** Complete (refined editorial layout, verified content, accessibility & reduced-motion support)
-- **Milestone 2 — Three.js Floating Moss Island:** Complete (sculpted floating landmass, cherry blossom tree, wildflowers & meadow flora, warm diffused lighting, wind-driven drifting petals, pollen particles, WebGL fallback, and `avatarAnchor` reserved for Milestone 3)
-- **Milestone 3 — Custom 3D Chibi Avatar:** Planned
-- **Milestone 4 — Detailed Project Case Studies:** Planned
-- **Milestone 5 — Advanced Interactions & Animations:** Planned
-- **Milestone 6 — Accessibility, Responsiveness & Performance:** Planned
-- **Milestone 7 — Deployment:** Planned
+- **Milestone 1 — Design System & Homepage Skeleton:** Complete (editorial layout, verified content, accessibility & reduced-motion support)
+- **Milestone 2 — Three.js Floating Moss Island:** Complete (sculpted floating landmass, cherry blossom tree, wildflowers & meadow flora, warm diffused lighting, wind-driven drifting petals, pollen particles, WebGL fallback, and `avatarAnchor` preserved)
+- **Milestone 3 — Interactive Portfolio Experience & Project Storytelling:** Complete (5 dedicated project case studies with interactive architecture inspectors, scroll storytelling & botanical dividers, navigation/a11y fixes, CSS parallel preload, and WebGL frame pacing)
+- **Upcoming — Accessibility/Performance Hardening, SEO/Deployment & Final Blender Chibi Avatar:** Deferred to subsequent milestones (`ChibiAvatarAnchor` remains preserved)
 
 ---
 
@@ -52,8 +49,12 @@ navni-portfolio/
 ├── assets/
 │   └── icons/
 │       └── favicon.svg         # Custom botanical SVG emblem
-├── projects/
-│   └── .gitkeep                # Reserved for Milestone 4 individual case study pages
+├── projects/                   # Dedicated interactive engineering case studies
+│   ├── walletgo.html           # 01 / WalletGo liquidity forecasting & fallback case study
+│   ├── drift.html              # 02 / Drift behavioral risk engine & EDF scheduler study
+│   ├── portfolio.html          # 03 / NAVNI Portfolio editorial & WebGL architecture study
+│   ├── nexus.html              # 04 / Nexus spatial deduplication & matching study
+│   └── coalguard.html          # 05 / CoalGuard multi-role RBAC, AI & audit study
 ├── src/
 │   ├── styles/
 │   │   ├── main.css            # @layer cascade declaration & stylesheet imports
@@ -62,14 +63,16 @@ navni-portfolio/
 │   │   ├── typography.css      # Display, prose & monospace typographic roles
 │   │   ├── layout.css          # 12-column editorial grid, containers & reveal hooks
 │   │   ├── components.css      # Header, mobile drawer, tags, links & specimen frames
-│   │   └── sections.css        # Section-specific compositions & schematic previews
+│   │   ├── sections.css        # Homepage compositions, tablet project grid & schematics
+│   │   └── case-study.css      # Editorial case-study layout, interactive arch board & TOC
 │   ├── scripts/
 │   │   ├── main.js             # App bootstrap & idle world-bridge initialization
-│   │   ├── navigation.js       # Accessible drawer, inert background & section observer
+│   │   ├── navigation.js       # Drawer focus containment, inert lock & section tracking
 │   │   ├── motion.js           # Calm IntersectionObserver reveals with reduced-motion check
-│   │   └── world-bridge.js     # Isolated WebGL check & lazy loader for WorldEngine
+│   │   ├── world-bridge.js     # Isolated WebGL check, a11y fallback toggle & engine mount
+│   │   └── case-study.js       # Interactive architecture tablist, TOC sync & reading bar
 │   └── world/
-│       ├── WorldEngine.js      # Isolated Three.js lifecycle, framing, pause observers & disposal
+│       ├── WorldEngine.js      # Isolated Three.js lifecycle, frame pacing, pausing & disposal
 │       ├── MossIsland.js       # Procedural moss landmass, cherry blossom tree, meadow flora & avatarAnchor
 │       ├── LightingRig.js      # Warm diffused daylight, hemisphere bounce & soft shadows
 │       └── Atmosphere.js       # Floating pollen particles & wind-driven drifting blossom petals

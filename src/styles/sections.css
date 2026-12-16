@@ -64,7 +64,7 @@
   position: relative;
   aspect-ratio: 4 / 5;
   width: 100%;
-  max-width: 31rem;
+  max-width: min(100%, 26rem);
   margin-inline: auto;
   border-radius: 16rem 16rem var(--radius-lg) var(--radius-lg);
   border: 1px solid var(--border-strong);
@@ -74,6 +74,12 @@
   place-items: center;
   padding: var(--space-5);
   transition: border-color var(--duration-base) var(--ease-organic);
+}
+
+@media (min-width: 56rem) {
+  .hero__stage {
+    max-width: 31rem;
+  }
 }
 
 .hero__stage:hover {
@@ -218,7 +224,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   02 / SELECTED PROJECTS & CASE STUDY INDEX (6 ENTRIES)
+   02 / SELECTED PROJECTS & CASE STUDY INDEX (5 ENTRIES)
    -------------------------------------------------------------------------- */
 .projects__intro-row {
   display: flex;
@@ -233,17 +239,51 @@
 }
 
 .project-row {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-5);
   padding-block: clamp(1.85rem, 3.2vw, 2.75rem);
-  padding-inline: clamp(0rem, 1vw, 0.75rem);
+  padding-inline: clamp(0.25rem, 1vw, 0.75rem);
   border-bottom: 1px solid var(--border-hairline);
-  transition: background-color var(--duration-base) var(--ease-organic);
+  transition:
+    background-color var(--duration-base) var(--ease-organic),
+    border-color var(--duration-base) var(--ease-organic);
 }
 
-.project-row:hover {
+.project-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 2px;
+  background-color: var(--palette-olive);
+  opacity: 0;
+  transform: scaleY(0.35);
+  transition:
+    opacity var(--duration-base) var(--ease-organic),
+    transform var(--duration-base) var(--ease-organic);
+}
+
+.project-row:hover,
+.project-row:focus-within {
   background-color: color-mix(in srgb, var(--bg-surface-soft) 55%, transparent);
+}
+
+.project-row:hover::before,
+.project-row:focus-within::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* Tablet 2-column project card balance (48rem - 58rem) */
+@media (min-width: 48rem) and (max-width: 57.99rem) {
+  .project-row {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    gap: var(--space-4) var(--space-6);
+    align-items: start;
+  }
 }
 
 @media (min-width: 58rem) {
@@ -258,6 +298,16 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+}
+
+@media (min-width: 48rem) and (max-width: 57.99rem) {
+  .project-row__aside {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-4);
+  }
 }
 
 .project-row__num {
@@ -333,8 +383,9 @@
   pointer-events: none;
 }
 
-.project-row:hover .project-row__preview {
-  border-color: var(--border-strong);
+.project-row:hover .project-row__preview,
+.project-row:focus-within .project-row__preview {
+  border-color: var(--palette-deep-olive);
 }
 
 .project-row__preview img {

@@ -87,6 +87,17 @@
   height: 1px;
   background-color: var(--palette-olive);
   flex-shrink: 0;
+  transform-origin: left center;
+}
+
+.js-ready [data-reveal] .section-header__rule {
+  transform: scaleX(0);
+  transition: transform var(--duration-slow) var(--ease-organic);
+  transition-delay: 120ms;
+}
+
+.js-ready [data-reveal="visible"] .section-header__rule {
+  transform: scaleX(1);
 }
 
 /* Skip Link & Screen Reader Utilities */
@@ -141,5 +152,9 @@
   .js-ready [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+
+  .js-ready [data-reveal] .section-header__rule {
+    transform: scaleX(1);
   }
 }

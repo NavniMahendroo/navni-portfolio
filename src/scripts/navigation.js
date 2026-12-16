@@ -6,6 +6,7 @@ const DESKTOP_BREAKPOINT = "(min-width: 56rem)";
 
 export function initNavigation() {
   const header = document.querySelector("[data-site-header]");
+  const brandLink = header?.querySelector(".brand-mark");
   const toggleBtn = document.querySelector("[data-nav-toggle]");
   const drawer = document.querySelector("[data-mobile-drawer]");
   const drawerLinks = Array.from(document.querySelectorAll("[data-drawer-link]"));
@@ -24,7 +25,7 @@ export function initNavigation() {
   let hideTimer = null;
 
   const setBackgroundInert = (inertState) => {
-    [mainEl, footerEl].forEach((el) => {
+    [mainEl, footerEl, brandLink].forEach((el) => {
       if (!el) return;
       if ("inert" in el) {
         el.inert = inertState;
@@ -85,8 +86,35 @@ export function initNavigation() {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && isOpen) {
+    if (!isOpen) return;
+
+    if (event.key === "Escape") {
       setDrawerState(false, { restoreFocus: true });
+      return;
+    }
+
+    if (event.key === "Tab" && drawerLinks.length > 0) {
+      const firstDrawerLink = drawerLinks[0];
+      const lastDrawerLink = drawerLinks[drawerLinks.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey) {
+        if (active === toggleBtn) {
+          event.preventDefault();
+          lastDrawerLink.focus();
+        } else if (active === firstDrawerLink) {
+          event.preventDefault();
+          toggleBtn.focus();
+        }
+      } else {
+        if (active === toggleBtn) {
+          event.preventDefault();
+          firstDrawerLink.focus();
+        } else if (active === lastDrawerLink) {
+          event.preventDefault();
+          toggleBtn.focus();
+        }
+      }
     }
   });
 
@@ -111,28 +139,34 @@ function initHeaderScrollState(header) {
 }
 
 function initActiveSectionObserver(navLinks) {
-  if (!navLinks.length || !("IntersectionObserver" in window)) {
+  if (!navLinks.length) {
     return;
   }
 
-  const linkMap = new Map();
-  navLinks.forEach((link) => {
-    const targetId = link.getAttribute("href")?.replace("#", "");
-    if (targetId) {
-      linkMap.set(targetId, link);
-    }
+  // Only observe same-page anchor links so subpage links keep their active state
+  const samePageLinks = navLinks.filter((link) => {
+    const href = link.getAttribute("href") || "";
+    return href.startsWith("#");
   });
 
-  const sections = Array.from(linkMap.keys())
-    .map((id) => document.getElementById(id))
+  if (!samePageLinks.length) {
+    return;
+  }
+
+  const sections = samePageLinks
+    .map((link) => {
+      const id = link.getAttribute("href").slice(1);
+      const el = id ? document.getElementById(id) : null;
+      return el ? { id, el } : null;
+    })
     .filter(Boolean);
 
   if (!sections.length) return;
 
   const setActiveLink = (activeId) => {
-    navLinks.forEach((link) => {
-      const id = link.getAttribute("href")?.replace("#", "");
-      if (id === activeId) {
+    samePageLinks.forEach((link) => {
+      const id = link.getAttribute("href").slice(1);
+      if (activeId && id === activeId) {
         link.setAttribute("aria-current", "true");
       } else {
         link.removeAttribute("aria-current");
@@ -140,21 +174,42 @@ function initActiveSectionObserver(navLinks) {
     });
   };
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+  let rafPending = false;
 
-      if (visible.length > 0) {
-        setActiveLink(visible[0].target.id);
+  // Compute active section by top crossing rather than intersectionRatio so tall sections
+  // (e.g. Selected Projects) stay highlighted reliably on desktop and mobile.
+  const updateActiveSection = () => {
+    rafPending = false;
+    const triggerY = Math.min(260, window.innerHeight * 0.32);
+    let activeId = null;
+
+    for (const { id, el } of sections) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= triggerY && rect.bottom > triggerY * 0.45) {
+        activeId = id;
+      }
+    }
+
+    // Ensure the final section highlights when scrolled to page bottom
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 12;
+    if (atBottom) {
+      activeId = sections[sections.length - 1].id;
+    }
+
+    setActiveLink(activeId);
+  };
+
+  updateActiveSection();
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(updateActiveSection);
       }
     },
-    {
-      rootMargin: "-30% 0px -55% 0px",
-      threshold: [0.1, 0.35],
-    }
+    { passive: true }
   );
-
-  sections.forEach((section) => observer.observe(section));
+  window.addEventListener("resize", updateActiveSection, { passive: true });
 }

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CoalGuard AI Case Study — Multi-role mine safety governance platform with offline PWA queue, FastAPI/Beanie/MongoDB+Redis core, YOLOv8/Isolation Forest/Groq RAG/DeepFace AI engine, and Solidity Sepolia SHA-256 verification.">
+  <meta name="theme-color" content="#F2EBDD">
+  <title>CoalGuard Case Study — NAVNI</title>
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="style" href="../src/styles/reset.css">
+  <link rel="preload" as="style" href="../src/styles/tokens.css">
+  <link rel="preload" as="style" href="../src/styles/typography.css">
+  <link rel="preload" as="style" href="../src/styles/layout.css">
+  <link rel="preload" as="style" href="../src/styles/components.css">
+  <link rel="preload" as="style" href="../src/styles/sections.css">
+  <link rel="stylesheet" href="../src/styles/main.css">
+  <link rel="stylesheet" href="../src/styles/case-study.css">
+
+  <script type="module" src="../src/scripts/main.js"></script>
+  <script type="module" src="../src/scripts/case-study.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" data-reading-progress></div>
+  </div>
+
+  <header class="site-header" data-site-header>
+    <div class="container site-header__inner">
+      <a class="brand-mark" href="../index.html#hero" aria-label="Navni Mahendroo — Home">
+        <svg class="brand-mark__emblem" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5"/>
+          <path d="M7.5 14.5c2-3.5 4-4.5 4.5-4.5s2.5 1 4.5 4.5c-1.5 2-3 2.75-4.5 2.75s-3-.75-4.5-2.75Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M12 10c0-3 1.8-5 4-5.5-.4 2.5-1.6 4.5-4 5.5Z" fill="currentColor"/>
+        </svg>
+        <span>NAVNI</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="../index.html#about" data-nav-link>About</a></li>
+          <li><a class="site-nav__link" href="../index.html#projects" data-nav-link aria-current="true">Projects</a></li>
+          <li><a class="site-nav__link" href="../index.html#skills" data-nav-link>Engineering</a></li>
+          <li><a class="site-nav__link" href="../index.html#design" data-nav-link>Design</a></li>
+          <li><a class="site-nav__link" href="../index.html#research" data-nav-link>Research</a></li>
+          <li><a class="site-nav__link" href="../index.html#contact" data-nav-link>Contact</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu" data-nav-toggle>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" hidden data-mobile-drawer>
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-drawer__list">
+        <li><a class="mobile-drawer__link" href="../index.html#about" data-drawer-link><span>About</span><span class="mobile-drawer__index">01</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#projects" data-drawer-link><span>Selected Projects (05)</span><span class="mobile-drawer__index">02</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#skills" data-drawer-link><span>Engineering</span><span class="mobile-drawer__index">03</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#design" data-drawer-link><span>Design Thinking</span><span class="mobile-drawer__index">04</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#research" data-drawer-link><span>Research</span><span class="mobile-drawer__index">05</span></a></li>
+        <li><a class="mobile-drawer__link" href="../index.html#contact" data-drawer-link><span>Contact</span><span class="mobile-drawer__index">06</span></a></li>
+      </ul>
+    </nav>
+    <p class="mono-label">Navni Mahendroo · A Little Digital Universe</p>
+  </div>
+
+  <main id="main-content" data-page-main>
+    <section class="cs-hero" aria-labelledby="cs-title">
+      <div class="container">
+        <div class="cs-breadcrumb">
+          <a class="link-underline" href="../index.html#projects">← Selected Work</a>
+          <span class="mono-label">Case Study 05 of 05</span>
+        </div>
+
+        <div class="cs-hero__kicker">
+          <span class="section-header__rule" aria-hidden="true"></span>
+          <span class="mono-label">Industrial Governance · Smart India Hackathon (SIH PS26024)</span>
+        </div>
+
+        <h1 id="cs-title" class="heading-hero cs-hero__title">
+          CoalGuard
+        </h1>
+
+        <p class="prose-lead cs-hero__lead">
+          Autonomous Mine Governance &amp; Intelligence Platform uniting 5-role mine-scoped RBAC, an
+          offline-resilient PWA write queue, a decoupled AI engine (classification, PPE vision, anomaly
+          detection, RAG, face liveness), and SHA-256 Ethereum Sepolia audit anchoring.
+        </p>
+
+        <div class="cs-hero__actions">
+          <a class="btn-editorial" href="https://github.com/saumy-github/coalguard-ai" target="_blank" rel="noopener noreferrer">
+            <span>View Repository ↗</span>
+          </a>
+          <a class="btn-editorial btn-editorial--ghost" href="https://www.youtube.com/watch?v=zFd65UCWHd0" target="_blank" rel="noopener noreferrer">
+            <span>Watch Demo Video ↗</span>
+          </a>
+          <a class="btn-editorial btn-editorial--ghost" href="#architecture">
+            <span>Inspect Architecture ↓</span>
+          </a>
+        </div>
+
+        <dl class="cs-meta-ledger">
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Problem Statement</dt>
+            <dd class="mono-value">SIH PS26024 · Smart Automation (Coal Mines)</dd>
+          </div>
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Service Boundaries</dt>
+            <dd class="mono-value">React PWA · FastAPI Core · <code>ai_engine</code> · <code>blockchain</code> Worker</dd>
+          </div>
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Primary Stack</dt>
+            <dd class="mono-value">React · TS · FastAPI · MongoDB · Redis · YOLOv8 · Groq/ChromaDB · Solidity Sepolia</dd>
+          </div>
+          <div class="cs-meta-ledger__item">
+            <dt class="mono-label">Documentation Status</dt>
+            <dd class="mono-value">Verified Against Live GitHub README &amp; Architecture Diagram</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="container cs-body">
+      <div class="cs-shell">
+        <aside class="cs-rail" aria-label="Case study sections">
+          <span class="mono-label cs-rail__label">Contents</span>
+          <nav class="cs-toc">
+            <a class="cs-toc__link" href="#overview" data-toc-link><span class="cs-toc__num">A</span>Overview &amp; Problem</a>
+            <a class="cs-toc__link" href="#contributions" data-toc-link><span class="cs-toc__num">B</span>Role &amp; Verification</a>
+            <a class="cs-toc__link" href="#architecture" data-toc-link><span class="cs-toc__num">C</span>System Architecture</a>
+            <a class="cs-toc__link" href="#decisions" data-toc-link><span class="cs-toc__num">D</span>Service Isolation</a>
+            <a class="cs-toc__link" href="#challenges" data-toc-link><span class="cs-toc__num">E</span>Challenges &amp; Constraints</a>
+            <a class="cs-toc__link" href="#showcase" data-toc-link><span class="cs-toc__num">F</span>Visual Showcase</a>
+            <a class="cs-toc__link" href="#outcomes" data-toc-link><span class="cs-toc__num">G</span>Recognition &amp; Stack</a>
+          </nav>
+          <div class="cs-rail__repo">
+            <span class="mono-label">Verified Source</span>
+            <a class="link-underline" href="https://github.com/saumy-github/coalguard-ai" target="_blank" rel="noopener noreferrer">saumy-github/coalguard-ai ↗</a>
+          </div>
+        </aside>
+
+        <article class="cs-article" data-case-article>
+          <!-- A / OVERVIEW -->
+          <section id="overview" class="cs-section" aria-labelledby="sec-overview">
+            <div class="cs-section__head">
+              <span class="mono-label">Section A · Operational Context</span>
+              <h2 id="sec-overview" class="heading-section">Safety Governance Under Intermittent Connectivity</h2>
+            </div>
+
+            <div class="cs-prose-grid">
+              <div>
+                <h3 class="heading-sub" style="margin-bottom: var(--space-3);">What CoalGuard AI Solves</h3>
+                <p class="prose">
+                  Coal mine safety compliance is often fragmented and reactive: gas buildup, poor ventilation,
+                  equipment faults, and PPE violations can go unnoticed between scheduled audits. Meanwhile,
+                  mutable single-database logs leave regulators without independent proof that violation records
+                  were not altered or deleted prior to inspection.
+                </p>
+              </div>
+              <div>
+                <h3 class="heading-sub" style="margin-bottom: var(--space-3);">Why Architecture Matters Here</h3>
+                <p class="prose">
+                  Workers and safety officers submit plain-text reports (optionally with photos), letting the AI
+                  pipeline classify hazards vs. PPE issues, assess severity, detect missing helmets/vests, evaluate
+                  sensor anomalies (methane, CO, airflow, temperature), query mining regulations via RAG, and
+                  anchor SHA-256 record hashes on Ethereum Sepolia.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- B / CONTRIBUTIONS -->
+          <section id="contributions" class="cs-section" aria-labelledby="sec-contributions">
+            <div class="cs-section__head">
+              <span class="mono-label">Section B · Role &amp; Team Attribution</span>
+              <h2 id="sec-contributions" class="heading-section">Verified System Capabilities</h2>
+            </div>
+
+            <p class="prose">
+              Built as a collaborative Smart India Hackathon submission (PS 26024) hosted at
+              <a class="link-underline" href="https://github.com/saumy-github/coalguard-ai" target="_blank" rel="noopener noreferrer">saumy-github/coalguard-ai ↗</a>.
+              Verified system capabilities across the repository include:
+            </p>
+
+            <ul class="cs-list">
+              <li>5 distinct role-scoped dashboards (Worker, Safety Officer, Corporate Manager, Regulator, Admin) enforcing mine-level permissions with JWT + Google OAuth and ReportLab PDF exports.</li>
+              <li>Installable, offline-resilient React + Vite + TypeScript PWA with an offline-first issue-report write queue, Zustand state, Leaflet mapping, and Tailwind CSS.</li>
+              <li>Core backend in FastAPI + Beanie (MongoDB ODM) + Motor with Redis caching as the single application source of truth.</li>
+              <li>Decoupled <code>ai_engine</code> FastAPI microservice combining Ultralytics YOLOv8 + OpenCV (PPE detection), scikit-learn Isolation Forest (methane/CO/airflow/temp anomalies), LangChain + Groq + ChromaDB + Sentence-Transformers (RAG assistant &amp; free-text classifier), and MediaPipe + DeepFace (face-liveness attendance).</li>
+              <li>Decoupled <code>blockchain</code> FastAPI worker + Solidity / Hardhat / OpenZeppelin AccessControl / <code>web3.py</code> service anchoring SHA-256 record fingerprints on Ethereum Sepolia.</li>
+            </ul>
+
+            <div class="cs-callout cs-callout--notice">
+              <span class="mono-label">Team Collaboration Scope</span>
+              <p class="prose">
+                <code>saumy-github/coalguard-ai</code> is a collaborative team repository. Architectural claims
+                on this page follow the verified system documentation (<code>README.md</code>) without
+                overstating an individual-vs-teammate module split.
+              </p>
+            </div>
+          </section>
+
+          <!-- C / INTERACTIVE ARCHITECTURE -->
+          <section id="architecture" class="cs-section" aria-labelledby="sec-architecture">
+            <div class="cs-section__head">
+              <span class="mono-label">Section C · Decoupled Services</span>
+              <h2 id="sec-architecture" class="heading-section">5-Role Core, AI Service &amp; Audit Topology</h2>
+            </div>
+
+            <p class="prose">
+              Select or arrow-navigate any verified boundary node below.
+            </p>
+
+            <div class="arch-explorer" data-arch-explorer>
+              <div class="arch-explorer__header">
+                <span class="mono-label">Interactive System Diagram · CoalGuard</span>
+                <span class="mono-label">Use Click or ← → Arrow Keys</span>
+              </div>
+
+              <div class="arch-diagram" role="tablist" aria-label="CoalGuard architecture components">
+                <div class="arch-tier">
+                  <span class="arch-tier__label">01 · Offline-First Client &amp; Mine-Scoped Core</span>
+                  <div class="arch-tier__nodes">
+                    <button type="button" class="arch-node" role="tab" id="cg-tab-ui" aria-controls="cg-panel-ui" aria-selected="true">
+                      <span class="arch-node__role">Frontend · React + Vite PWA</span>
+                      <span class="arch-node__title">5-Role &amp; Offline Client</span>
+                      <span class="arch-node__io">PWA shell caching, offline report queue &amp; Leaflet</span>
+                    </button>
+                    <button type="button" class="arch-node" role="tab" id="cg-tab-core" aria-controls="cg-panel-core" aria-selected="false">
+                      <span class="arch-node__role">Backend · FastAPI + MongoDB</span>
+                      <span class="arch-node__title">RBAC &amp; Redis Core</span>
+                      <span class="arch-node__io">Single source of truth · Beanie + Motor + PDF</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="arch-flow-arrow" aria-hidden="true">REST / Multipart to ai_engine · REST + API Key to blockchain</div>
+
+                <div class="arch-tier">
+                  <span class="arch-tier__label">02 · Independent Domain Microservices</span>
+                  <div class="arch-tier__nodes">
+                    <button type="button" class="arch-node" role="tab" id="cg-tab-ai" aria-controls="cg-panel-ai" aria-selected="false">
+                      <span class="arch-node__role">ai_engine · FastAPI</span>
+                      <span class="arch-node__title">Vision, Anomaly, RAG &amp; Face</span>
+                      <span class="arch-node__io">YOLOv8, Isolation Forest, Groq/Chroma &amp; DeepFace</span>
+                    </button>
+                    <button type="button" class="arch-node" role="tab" id="cg-tab-chain" aria-controls="cg-panel-chain" aria-selected="false">
+                      <span class="arch-node__role">blockchain · Solidity / web3.py</span>
+                      <span class="arch-node__title">Sepolia SHA-256 Ledger</span>
+                      <span class="arch-node__io">Hardhat + OpenZeppelin AccessControl verification</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="arch-inspector">
+                <div class="arch-panel" role="tabpanel" id="cg-panel-ui" aria-labelledby="cg-tab-ui">
+                  <div>
+                    <span class="mono-label">Selected Component · Offline Field Client</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">React, TypeScript, Vite PWA</h3>
+                    <p class="prose">
+                      Installable PWA shell built with Zustand, React Router, Axios, Tailwind CSS, and Leaflet.
+                      Supports five distinct role dashboards and pairs offline page caching with an offline-first
+                      issue-report write queue for low-connectivity underground zones.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Resilience Pattern</span>
+                      <span class="mono-value">PWA app-shell caching + offline-first write queue</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-panel" role="tabpanel" id="cg-panel-core" aria-labelledby="cg-tab-core">
+                  <div>
+                    <span class="mono-label">Selected Component · Governance Core</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">FastAPI, Beanie ODM, MongoDB &amp; Redis</h3>
+                    <p class="prose">
+                      Serves as single source of truth via REST (JWT + Google OAuth, python-jose, passlib/bcrypt).
+                      Enforces mine-scoped authorization across all five roles, exports ReportLab PDF compliance
+                      reports, and dispatches tasks to <code>ai_engine</code> and <code>blockchain</code>.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Scope &amp; Cache</span>
+                      <span class="mono-value">5-role permission boundary · MongoDB primary + Redis cache</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-panel" role="tabpanel" id="cg-panel-ai" aria-labelledby="cg-tab-ai">
+                  <div>
+                    <span class="mono-label">Selected Component · Decoupled AI Engine</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">YOLOv8, Isolation Forest, Groq RAG &amp; DeepFace</h3>
+                    <p class="prose">
+                      FastAPI microservice handling five ML workflows: Ultralytics YOLOv8 + OpenCV (helmet/vest
+                      PPE detection), scikit-learn Isolation Forest (methane, CO, air velocity, temperature
+                      anomalies), LangChain + Groq + ChromaDB + Sentence-Transformers (regulatory RAG &amp; hazard
+                      classification), and MediaPipe + DeepFace (face-liveness attendance).
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Isolation Benefit</span>
+                      <span class="mono-value">Decoupled over REST/multipart so ML loads never block CRUD API</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-panel" role="tabpanel" id="cg-panel-chain" aria-labelledby="cg-tab-chain">
+                  <div>
+                    <span class="mono-label">Selected Component · Immutable Audit Ledger</span>
+                    <h3 class="heading-sub" style="margin-block: var(--space-2);">Solidity, Hardhat, OpenZeppelin &amp; web3.py</h3>
+                    <p class="prose">
+                      Anchors SHA-256 compliance record fingerprints onto Ethereum Sepolia using Hardhat
+                      contracts with OpenZeppelin <code>AccessControl</code>, called via REST + API key from the
+                      backend so regulators can verify MongoDB records against the public ledger independently.
+                    </p>
+                  </div>
+                  <div class="arch-panel__meta">
+                    <div class="arch-panel__row">
+                      <span class="mono-label">Verification Guarantee</span>
+                      <span class="mono-value">SHA-256 hash comparison exposes post-hoc DB edits without on-chain PII</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- D / DECISIONS -->
+          <section id="decisions" class="cs-section" aria-labelledby="sec-decisions">
+            <div class="cs-section__head">
+              <span class="mono-label">Section D · Service Boundaries</span>
+              <h2 id="sec-decisions" class="heading-section">Verified Architectural Trade-Offs</h2>
+            </div>
+
+            <div class="cs-decisions">
+              <div class="cs-decision">
+                <div class="cs-decision__aside">
+                  <span class="mono-label">Decision 01</span>
+                  <h3 class="heading-sub">Decoupling AI &amp; Blockchain From Field Sync</h3>
+                </div>
+                <div>
+                  <p class="prose">
+                    Separating YOLOv8/Isolation Forest/RAG inference and Solidity Sepolia confirmation into
+                    distinct microservices prevents blockchain confirmation delays or GPU inference spikes
+                    from stalling RBAC operations and field inspection capture.
+                  </p>
+                </div>
+              </div>
+
+              <div class="cs-decision">
+                <div class="cs-decision__aside">
+                  <span class="mono-label">Decision 02</span>
+                  <h3 class="heading-sub">Offline-First IndexedDB Inspection Queue</h3>
+                </div>
+                <div>
+                  <p class="prose">
+                    Field inspections cannot depend on continuous LTE underground. Persisting forms locally
+                    in IndexedDB trades conflict-resolution care for reliable capture without signal.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- E / CHALLENGES -->
+          <section id="challenges" class="cs-section" aria-labelledby="sec-challenges">
+            <div class="cs-section__head">
+              <span class="mono-label">Section E · Engineering Solutions</span>
+              <h2 id="sec-challenges" class="heading-section">Challenges &amp; Verified Architecture</h2>
+            </div>
+
+            <div class="cs-challenges">
+              <article class="cs-challenge">
+                <span class="mono-label">Challenge 01 · Tamper-Evident Audits</span>
+                <h3 class="heading-sub">Independent Verification Without Exposing Sensitive Records</h3>
+                <p class="prose">
+                  Single-database compliance tables can be silently edited before regulatory audits. By
+                  fingerprinting each compliance record with SHA-256 and anchoring only hashes on Ethereum
+                  Sepolia via OpenZeppelin <code>AccessControl</code>, regulators verify DB integrity
+                  publicly without placing raw mine records on-chain.
+                </p>
+              </article>
+
+              <article class="cs-challenge">
+                <span class="mono-label">Challenge 02 · Frictionless Field Intake</span>
+                <h3 class="heading-sub">Free-Text Triage Under Intermittent Signal</h3>
+                <p class="prose">
+                  Underground or peripheral mine sites face spotty connectivity and complex incident forms.
+                  Combining an offline-first PWA write queue with automatic LLM classification (routing plain-text
+                  reports into hazard vs. PPE categories and severities) removes manual dropdown overhead.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- F / VISUAL SHOWCASE -->
+          <section id="showcase" class="cs-section" aria-labelledby="sec-showcase">
+            <div class="cs-section__head">
+              <span class="mono-label">Section F · Visual Artifacts</span>
+              <h2 id="sec-showcase" class="heading-section">Service Topology &amp; Screenshot Slot</h2>
+            </div>
+
+            <div class="cs-figures">
+              <figure class="specimen-frame">
+                <div class="cs-figure__canvas">
+                  <svg class="cs-figure__svg" viewBox="0 0 320 190" fill="none" aria-label="Schematic of CoalGuard 5-role RBAC core connected to decoupled AI and Sepolia audit services">
+                    <rect x="28" y="66" width="68" height="44" rx="4" stroke="currentColor" stroke-width="1.2"/>
+                    <rect x="126" y="28" width="68" height="44" rx="4" fill="#A5A486" fill-opacity="0.4" stroke="currentColor" stroke-width="1.2"/>
+                    <rect x="126" y="112" width="68" height="44" rx="4" stroke="#737A50" stroke-width="1.2"/>
+                    <rect x="224" y="66" width="68" height="44" rx="4" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M96 88h30M160 72v40M194 50h30v16" stroke="#737A50" stroke-width="1.1" stroke-dasharray="3 3"/>
+                    <text x="36" y="91" fill="currentColor" font-family="DM Mono, monospace" font-size="8">INDEXEDDB</text>
+                    <text x="136" y="53" fill="currentColor" font-family="DM Mono, monospace" font-size="8">5-ROLE RBAC</text>
+                    <text x="136" y="137" fill="#454A30" font-family="DM Mono, monospace" font-size="8">AI SERVICE</text>
+                    <text x="234" y="91" fill="currentColor" font-family="DM Mono, monospace" font-size="8">SEPOLIA</text>
+                  </svg>
+                </div>
+                <figcaption class="specimen-frame__meta">
+                  <span class="mono-label">Schematic Fig. 01</span>
+                  <span class="mono-value">Offline Client · RBAC Core · AI &amp; Audit Boundaries</span>
+                </figcaption>
+              </figure>
+
+              <figure class="specimen-frame">
+                <div class="cs-figure__canvas cs-figure__canvas--placeholder">
+                  <div>
+                    <span class="mono-label">Verified Media Available in Repo</span>
+                    <p class="about__portrait-note" style="margin-top: var(--space-2);">
+                      Copy screenshot into <code>assets/images/coalguard-dashboard.png</code> or watch the
+                      <a class="link-underline" href="https://www.youtube.com/watch?v=zFd65UCWHd0" target="_blank" rel="noopener noreferrer">YouTube Walkthrough ↗</a>.
+                    </p>
+                  </div>
+                </div>
+                <figcaption class="specimen-frame__meta">
+                  <span class="mono-label">Visual Slot 02</span>
+                  <span class="mono-value">Command Center &amp; PPE Evidence</span>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <!-- G / OUTCOMES -->
+          <section id="outcomes" class="cs-section" aria-labelledby="sec-outcomes">
+            <div class="cs-section__head">
+              <span class="mono-label">Section G · Verified Recognition &amp; Stack</span>
+              <h2 id="sec-outcomes" class="heading-section">National Qualifier &amp; Repository</h2>
+            </div>
+
+            <div class="cs-callout">
+              <span class="mono-label">Verified Recognition &amp; Artifacts</span>
+              <h3 class="heading-sub">Smart India Hackathon · Problem Statement 26024</h3>
+              <p class="prose">
+                Full-stack multi-service implementation including pitch deck (<code>submission/DeluluDevs_SIH2026.pdf</code>),
+                low-level architecture docs (<code>research/lld.md</code>), Docker Compose setup, and recorded
+                <a class="link-underline" href="https://www.youtube.com/watch?v=zFd65UCWHd0" target="_blank" rel="noopener noreferrer">video demo ↗</a>.
+              </p>
+            </div>
+
+            <ul class="tag-list" aria-label="CoalGuard verified technology stack">
+              <li class="tag">React &amp; TypeScript (PWA)</li>
+              <li class="tag">FastAPI &amp; Beanie</li>
+              <li class="tag">MongoDB &amp; Redis</li>
+              <li class="tag">YOLOv8 &amp; OpenCV</li>
+              <li class="tag">Isolation Forest</li>
+              <li class="tag">LangChain, Groq &amp; ChromaDB</li>
+              <li class="tag">MediaPipe &amp; DeepFace</li>
+              <li class="tag">Solidity, Hardhat &amp; web3.py</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </div>
+
+    <nav class="cs-pagination" aria-label="Case study pagination">
+      <div class="container cs-pagination__grid">
+        <a class="cs-page-card" href="./nexus.html">
+          <span class="mono-label">← Previous Case Study</span>
+          <span class="heading-sub">04 · Nexus</span>
+        </a>
+        <a class="cs-page-card cs-page-card--next" href="./walletgo.html">
+          <span class="mono-label">Next Case Study →</span>
+          <span class="heading-sub">01 · WalletGo</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="mono-label">© <span data-current-year>2026</span> Navni Mahendroo · Delhi, India</p>
+      <p class="mono-label"><a class="link-underline" href="../index.html#projects">Back to Selected Work</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -9,11 +9,18 @@
 
   <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
 
-  <!-- Google Fonts (Milestone 1; planned self-hosted WOFF2 optimization in Milestone 6) -->
+  <!-- Google Fonts (Milestone 1; planned self-hosted WOFF2 optimization in later pass) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
 
+  <link rel="preload" as="style" href="./src/styles/reset.css">
+  <link rel="preload" as="style" href="./src/styles/tokens.css">
+  <link rel="preload" as="style" href="./src/styles/typography.css">
+  <link rel="preload" as="style" href="./src/styles/layout.css">
+  <link rel="preload" as="style" href="./src/styles/components.css">
+  <link rel="preload" as="style" href="./src/styles/sections.css">
   <link rel="stylesheet" href="./src/styles/main.css">
   <script type="importmap">
     {
@@ -160,17 +167,17 @@
           </dl>
         </div>
 
-        <!-- Decoupled 3D Stage Container (Botanical Specimen in M1 -> Three.js Island & Chibi in M2-M3) -->
+        <!-- Decoupled 3D Stage Container (Botanical SVG Fallback -> Active Three.js Moss Island + Reserved Avatar Anchor) -->
         <div class="col-right-5" data-reveal>
           <div
             class="hero__stage"
             data-world-stage
             role="region"
-            aria-label="Reserved 3D stage for Navni's future floating moss island and chibi avatar"
+            aria-label="Interactive Three.js floating moss island habitat with cherry blossom tree and drifting petals"
           >
-            <div class="hero__stage-fallback">
+            <div class="hero__stage-fallback" data-world-fallback>
               <div class="hero__stage-header">
-                <span class="mono-label">Habitat 00 · WebGL Stage Reserved</span>
+                <span class="mono-label">Habitat 00 · Floating Moss Island</span>
               </div>
 
               <!-- Fine-line Organic Botanical & Moss Island Placeholder SVG -->
@@ -244,8 +251,8 @@
               </svg>
 
               <div class="hero__stage-caption">
-                <span class="mono-value">Floating Moss Island &amp; 3D Avatar</span>
-                <span class="mono-label">Milestones 02–03 · Three.js Canvas Mount</span>
+                <span class="mono-value">Floating Moss Island Habitat</span>
+                <span class="mono-label">Botanical SVG Fallback · Chibi Avatar Upcoming</span>
               </div>
             </div>
           </div>
@@ -355,7 +362,7 @@
             <h2 id="projects-title" class="heading-section">
               Projects &amp; <em>Case Studies</em>
             </h2>
-            <p class="mono-label">Deep-dive architecture &amp; decisions arriving in Milestone 04</p>
+            <p class="mono-label">Architecture, trade-offs &amp; verified outcomes in each study</p>
           </div>
         </div>
 
@@ -400,8 +407,8 @@
                 <span class="project-row__preview-label">Forecast Curve · 6-Wk Horizon</span>
               </div>
               <div class="project-row__footer">
-                <a class="link-underline link-underline--planned" role="link" aria-disabled="true" title="Detailed case study planned for Milestone 04">
-                  Case study · M04
+                <a class="link-underline" href="./projects/walletgo.html">
+                  Read case study →
                 </a>
                 <div class="project-row__links">
                   <a class="link-underline" href="https://github.com/tanuj403719/WALLETGO" target="_blank" rel="noopener noreferrer">Repository ↗</a>
@@ -451,8 +458,8 @@
                 <span class="project-row__preview-label">Rescue Blocks · Risk Engine</span>
               </div>
               <div class="project-row__footer">
-                <a class="link-underline link-underline--planned" role="link" aria-disabled="true" title="Detailed case study planned for Milestone 04">
-                  Case study · M04
+                <a class="link-underline" href="./projects/drift.html">
+                  Read case study →
                 </a>
                 <div class="project-row__links">
                   <a class="link-underline" href="https://github.com/NavniMahendroo/Vibe2Ship" target="_blank" rel="noopener noreferrer">Repository ↗</a>
@@ -476,15 +483,15 @@
               </div>
               <p class="project-row__summary">
                 Designed and engineered with semantic HTML5, layered custom CSS3, and progressive
-                vanilla ES modules. An isolated WebGL integration bridge prepares this site for a
-                custom Three.js floating moss island and 3D chibi avatar in upcoming milestones.
+                vanilla ES modules. Pairs an editorial system with interactive case studies and an isolated
+                Three.js floating moss island keeping a preserved anchor for a future Blender chibi avatar.
               </p>
               <ul class="tag-list" aria-label="Portfolio technology stack">
                 <li class="tag">HTML5</li>
                 <li class="tag">CSS3 (@layer)</li>
                 <li class="tag">Vanilla JS (ESM)</li>
                 <li class="tag">SVG Illustration</li>
-                <li class="tag">Three.js (Planned M02)</li>
+                <li class="tag">Three.js 0.170</li>
               </ul>
             </div>
 
@@ -496,11 +503,11 @@
                   <path d="M120 59c0-10 5-17 12-20-1 8-5 15-12 20Z" fill="#737A50" stroke="currentColor" stroke-width="1"/>
                   <circle cx="120" cy="44" r="10" stroke="#737A50" stroke-width="0.9" stroke-dasharray="3 3"/>
                 </svg>
-                <span class="project-row__preview-label">Milestone 01 · Active Build</span>
+                <span class="project-row__preview-label">M1–M3 · Live World &amp; Stories</span>
               </div>
               <div class="project-row__footer">
-                <a class="link-underline link-underline--planned" role="link" aria-disabled="true" title="Detailed case study planned for Milestone 04">
-                  Case study · M04
+                <a class="link-underline" href="./projects/portfolio.html">
+                  Read case study →
                 </a>
                 <div class="project-row__links">
                   <a class="link-underline" href="https://github.com/NavniMahendroo/navni-portfolio" target="_blank" rel="noopener noreferrer">Repository ↗</a>
@@ -553,10 +560,11 @@
                 <span class="project-row__preview-label">Spatial Deduplication · Matching</span>
               </div>
               <div class="project-row__footer">
-                <a class="link-underline link-underline--planned" role="link" aria-disabled="true" title="Detailed case study planned for Milestone 04">
-                  Case study · M04
+                <a class="link-underline" href="./projects/nexus.html">
+                  Read case study →
                 </a>
                 <div class="project-row__links">
+                  <a class="link-underline" href="https://nexus-sigma-lake.vercel.app/" target="_blank" rel="noopener noreferrer">Live App ↗</a>
                   <a class="link-underline" href="https://github.com/NavniMahendroo/Nexus" target="_blank" rel="noopener noreferrer">Repository ↗</a>
                 </div>
               </div>
@@ -578,17 +586,18 @@
               </div>
               <p class="project-row__summary">
                 Connects workers, safety officers, corporate managers, regulators, and admins across
-                mine-scoped permissions with offline IndexedDB inspection sync. Integrates a decoupled
-                AI service for YOLOv8 PPE checks, Isolation Forest sensor anomalies, and ChromaDB/Groq
-                regulatory RAG, alongside a Solidity Sepolia audit microservice.
+                mine-scoped permissions with an offline-resilient PWA write queue. Integrates a
+                decoupled AI microservice (AI hazard classification, YOLOv8 PPE detection, Isolation
+                Forest anomalies, Groq/ChromaDB RAG, face-liveness attendance) and SHA-256 audit
+                anchoring on Ethereum Sepolia.
               </p>
               <ul class="tag-list" aria-label="CoalGuard technology stack">
                 <li class="tag">React &amp; TypeScript</li>
                 <li class="tag">FastAPI &amp; Beanie</li>
-                <li class="tag">MongoDB</li>
-                <li class="tag">YOLOv8 &amp; PyTorch</li>
-                <li class="tag">ChromaDB &amp; Groq</li>
-                <li class="tag">Solidity / web3.py</li>
+                <li class="tag">MongoDB &amp; Redis</li>
+                <li class="tag">YOLOv8 &amp; Isolation Forest</li>
+                <li class="tag">LangChain / Groq / ChromaDB</li>
+                <li class="tag">Solidity / Sepolia</li>
               </ul>
             </div>
 
@@ -601,14 +610,14 @@
                   <rect x="166" y="38" width="46" height="24" rx="3" stroke="currentColor" stroke-width="1"/>
                   <path d="M74 50h23M143 34h23M120 46v28" stroke="#737A50" stroke-width="1" stroke-dasharray="2.5 2.5"/>
                 </svg>
-                <span class="project-row__preview-label">5-Role RBAC · AI Microservice</span>
+                <span class="project-row__preview-label">5-Role RBAC · AI &amp; Sepolia</span>
               </div>
               <div class="project-row__footer">
-                <a class="link-underline link-underline--planned" role="link" aria-disabled="true" title="Detailed case study planned for Milestone 04">
-                  Case study · M04
+                <a class="link-underline" href="./projects/coalguard.html">
+                  Read case study →
                 </a>
                 <div class="project-row__links">
-                  <a class="link-underline" href="https://github.com/saumy-github/sih26" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+                  <a class="link-underline" href="https://github.com/saumy-github/coalguard-ai" target="_blank" rel="noopener noreferrer">Repository ↗</a>
                 </div>
               </div>
             </div>
@@ -616,6 +625,17 @@
         </ol>
       </div>
     </section>
+
+    <!-- Subtle botanical section transition -->
+    <div class="container">
+      <div class="botanical-divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 20V8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M12 14c-3.2 0-5.2-1.8-5.6-4.5 2.8-.2 5 1.3 5.6 4.5Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="12" cy="6" r="1.6" fill="currentColor" fill-opacity="0.65"/>
+        </svg>
+      </div>
+    </div>
 
     <!-- 03 / ENGINEERING SKILLS & TECHNICAL EXPERTISE -->
     <section id="skills" class="section" aria-labelledby="skills-title">
@@ -708,7 +728,7 @@
               <ul class="tag-list">
                 <li class="tag">HTML5 &amp; CSS3</li>
                 <li class="tag">React (Vite)</li>
-                <li class="tag">Three.js (Planned)</li>
+                <li class="tag">Three.js (WebGL)</li>
                 <li class="tag">DSA &amp; DAA</li>
                 <li class="tag">Operating Systems</li>
                 <li class="tag">Git &amp; Linux</li>
@@ -743,6 +763,9 @@
               From tiered forecasting (heuristic on day one, Prophet as history grows) to explainable
               sub-500ms risk heuristics, users should receive immediate value without opaque black boxes.
             </p>
+            <div>
+              <a class="link-underline" href="./projects/walletgo.html#decisions">See in WalletGo →</a>
+            </div>
           </article>
 
           <article class="design-pillar" data-reveal>
@@ -752,6 +775,9 @@
               Friction belongs where reflection helps—like requiring a brief justification before
               slipping a deadline—while alerts and interventions stay strictly ranked to avoid notification fatigue.
             </p>
+            <div>
+              <a class="link-underline" href="./projects/drift.html#overview">See in Drift →</a>
+            </div>
           </article>
 
           <article class="design-pillar" data-reveal>
@@ -761,6 +787,9 @@
               Whether through deterministic AI fallbacks, offline inspection queues, trilingual
               guidance, or keyboard-first web craft, software should remain dependable for everyone.
             </p>
+            <div>
+              <a class="link-underline" href="./projects/portfolio.html#architecture">See in Portfolio →</a>
+            </div>
           </article>
         </div>
       </div>
@@ -804,9 +833,9 @@
               <h3 class="ledger__title">4× National Hackathon Recognitions</h3>
               <ul class="ledger__list">
                 <li>Finalist — Adobe Express Hackathon (2026)</li>
-                <li>Top 50 Semifinalist — NatWest Code for Purpose Hackathon (2026)</li>
+                <li>Top 50 Semifinalist — NatWest Code for Purpose Hackathon (2026) · <a class="link-underline" href="./projects/walletgo.html">WalletGo →</a></li>
                 <li>Semifinalist — ET AI Hackathon (2026)</li>
-                <li>National Qualifier — Smart India Hackathon (SIH 2025)</li>
+                <li>National Qualifier — Smart India Hackathon (SIH 2025) · <a class="link-underline" href="./projects/coalguard.html">CoalGuard →</a></li>
               </ul>
             </div>
             <span class="tag ledger__status">Finalist &amp; Semifinalist</span>
@@ -844,6 +873,17 @@
         </ol>
       </div>
     </section>
+
+    <!-- Subtle botanical section transition -->
+    <div class="container">
+      <div class="botanical-divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 20V8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M12 13c3.5 0 5.5-2 6-5-3-.2-5.5 1.4-6 5Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.1"/>
+          <path d="M12 10c-3 0-4.8-1.6-5.3-4 2.6-.2 4.7 1.1 5.3 4Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.1"/>
+        </svg>
+      </div>
+    </div>
 
     <!-- 06 / CONTACT -->
     <section id="contact" class="section section--compact" aria-labelledby="contact-title">
